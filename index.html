@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NewsPane — новини для сайтів-сателітів</title>
-<meta name="description" content="Найрезонансніші новини за 72 години за рубриками, фактшит із джерел, ключі й LSI, ТЗ і готова стаття через OpenAI або Claude з перевіркою фактів і ключів.">
+<title>NewsPane — професійний інструмент для створення новин</title>
+<meta name="description" content="Створюйте новини професійно: резонансні теми, факти з кількох джерел, ключі, ТЗ і текст через OpenAI або Claude з перевіркою цифр. Спробуйте безкоштовно!">
 <link rel="canonical" href="https://shevlyakova-seo.github.io/newspane/">
 <meta property="og:url" content="https://shevlyakova-seo.github.io/newspane/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NewsPane — від свіжої новини до перевіреної статті">
+<meta property="og:title" content="NewsPane — професійний інструмент для створення новин">
 <meta property="og:description" content="Від свіжої новини до перевіреної статті: теми, джерела, факти, ключі, ТЗ і генерація OpenAI або Claude.">
 <meta property="og:locale" content="uk_UA">
 <meta name="theme-color" content="#0B1220">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"NewsPane","url":"https://shevlyakova-seo.github.io/newspane/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"uk","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"description":"Радар найрезонансніших новин за рубриками, фактшит із кількох джерел, ключі та LSI, ТЗ за шаблоном SEO-фахівця і генерація статті через OpenAI або Claude з перевіркою."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"NewsPane","url":"https://shevlyakova-seo.github.io/newspane/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"uk","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"description":"Професійний інструмент для створення новин: радар резонансних тем за рубриками, фактшит із кількох джерел, ключі та LSI, ТЗ і генерація статті через OpenAI або Claude з перевіркою фактів, ключів і унікальності."}
 </script>
 <style>
 :root{
@@ -179,7 +179,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 <body>
 <header class="top">
   <div class="in">
-    <a class="brand" href="./"><i aria-hidden="true">N</i>NewsPane <small>новини для сателітів</small></a>
+    <a class="brand" href="./"><i aria-hidden="true">N</i>NewsPane <small>редакторський інструмент</small></a>
     <nav aria-label="Розділи">
       <a href="#s1">Теми</a><a href="#s4">ТЗ</a><a href="#s5">Текст</a><a href="#s6">Перевірка</a>
     </nav>
@@ -205,14 +205,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 
   <main>
     <section class="hero">
-      <h1>Від свіжої новини до перевіреної статті</h1>
-      <p>Оберіть рубрику, і інструмент покаже 10 найрезонансніших історій за останні дні. Далі збере факти з кількох джерел, підбере ключі й LSI, складе ТЗ і згенерує текст через OpenAI або Claude. Наприкінці перевірить цифри, ключі й унікальність.</p>
+      <h1>Новини, які готові до публікації</h1>
+      <p>NewsPane проводить новину через повний редакторський цикл: знаходить 10 найрезонансніших тем у рубриці, збирає факти з кількох джерел, підбирає ключі й LSI, складає ТЗ і пише текст через OpenAI або Claude. Перед експортом звіряє кожну цифру з джерелами, рахує ключі й перевіряє збіг з першоджерелами.</p>
     </section>
 
     <!-- 1. ТЕМИ -->
     <section class="card" id="s1" aria-labelledby="h1t">
       <header><div><h2 id="h1t"><span class="n">1</span>Теми</h2><p class="sub">Резонанс = скільки видань написали + свіжість + пошуковий попит у Google Trends.</p></div>
-        <label class="f" style="min-width:220px">Сайт-сателіт<select id="profileSel"></select></label></header>
+        <label class="f" style="min-width:220px">Сайт<select id="profileSel"></select></label></header>
       <div class="f" style="margin-bottom:8px">Рубрики</div>
       <div class="chips" id="catChips" role="group" aria-label="Рубрики"></div>
       <div class="row" style="margin-top:14px">
@@ -275,7 +275,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
         <label class="f">Мета тексту<textarea id="tGoal" rows="3"></textarea></label>
         <label class="f">Аудиторія<textarea id="tAud" rows="3"></textarea></label>
         <label class="f">Тональність і стиль<input type="text" id="tTone"></label>
-        <label class="f">Тип контенту<input type="text" id="tType" value="новинна стаття для сайту-сателіта з посиланням на сайт клієнта"></label>
+        <label class="f">Тип контенту<input type="text" id="tType" value="новинна стаття з посиланням на сайт клієнта"></label>
         <label class="f">Title <small id="tTitleN">0 симв., норма до 60</small><input type="text" id="tTitle"></label>
         <label class="f">Description <small id="tDescN">0 симв., норма 150–160</small><input type="text" id="tDesc"></label>
       </div>
@@ -440,7 +440,7 @@ function extractArticle(html, url) {
 }
 
 /* =====================================================================
-   Налаштування, профілі сателітів, ШІ
+   Налаштування, профілі сайтів, ШІ
    ===================================================================== */
 var DEFAULT_PROFILE = { id: 'default', name: 'Загальний профіль', domain: '', lang: 'uk', tone: 'інформативна, жива, без канцеляризмів; дружня, але авторитетна', vol: 2500, mode: 'external', anchor: '', anchorUrl: '', author: 'Редакція', notes: '', cats: ['tech'] };
 var settings = load('np_settings', { provider: 'anthropic', remember: false, models: { openai: '', anthropic: '' }, profiles: [DEFAULT_PROFILE], profileId: 'default', feeds: '' });
@@ -541,7 +541,7 @@ function openSettings() {
         '<div class="row"><button type="button" class="btn ghost sm" data-check="' + p + '">Перевірити ключ і завантажити моделі</button><span class="status" id="ks_' + p + '"></span></div>';
     }).join('') +
     '<label class="row" style="font-size:14px;gap:8px"><input type="checkbox" id="kRemember"' + (settings.remember ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:var(--blue)"> Запамʼятати ключі на цьому пристрої (інакше — до закриття вкладки)</label></section>' +
-    '<section><div class="row" style="justify-content:space-between"><h3 style="margin:0">Профілі сайтів-сателітів</h3><button type="button" class="btn ghost sm" id="pAdd">+ Профіль</button></div>' +
+    '<section><div class="row" style="justify-content:space-between"><h3 style="margin:0">Профілі сайтів</h3><button type="button" class="btn ghost sm" id="pAdd">+ Профіль</button></div>' +
     '<label class="f">Профіль<select id="pSel">' + ps.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === settings.profileId ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label><div id="pForm"></div></section>' +
     '<section><h3 style="margin:0">Додаткові RSS-стрічки</h3><p class="note" style="margin:0">Прямі стрічки медіа: з них беруться повні тексти, якщо посилання Google News не розкодується. Кожна з нового рядка.</p><textarea id="feeds" rows="4" style="font-family:var(--mono);font-size:13px" placeholder="https://zn.ua/ukr/rss/full/">' + esc(settings.feeds || '') + '</textarea></section>' +
     '<div class="row"><button type="button" class="btn" id="mSave">Зберегти</button><button type="button" class="btn ghost" id="mCancel">Скасувати</button></div>' +
@@ -551,7 +551,7 @@ function openSettings() {
   function pForm() {
     var p = draft.find(function (x) { return x.id === cur; }) || draft[0];
     $('pForm').innerHTML = '<div class="grid2">' +
-      '<label class="f">Назва<input type="text" data-p="name" value="' + esc(p.name) + '"></label><label class="f">Домен сателіта<input type="text" data-p="domain" value="' + esc(p.domain) + '" placeholder="news-site.com.ua"></label>' +
+      '<label class="f">Назва<input type="text" data-p="name" value="' + esc(p.name) + '"></label><label class="f">Домен сайту<input type="text" data-p="domain" value="' + esc(p.domain) + '" placeholder="news-site.com.ua"></label>' +
       '<label class="f">Мова<select data-p="lang"><option value="uk"' + (p.lang === 'uk' ? ' selected' : '') + '>Українська</option><option value="ru"' + (p.lang === 'ru' ? ' selected' : '') + '>Російська</option><option value="uk+ru"' + (p.lang === 'uk+ru' ? ' selected' : '') + '>UA + RU</option></select></label>' +
       '<label class="f">Правила ключів<select data-p="mode"><option value="external"' + (p.mode === 'external' ? ' selected' : '') + '>Зовнішній текст (ключ 1 раз)</option><option value="blog"' + (p.mode === 'blog' ? ' selected' : '') + '>Блог (ключ 4–6 разів)</option></select></label>' +
       '<label class="f">Обсяг, символів без пробілів<input type="number" data-p="vol" value="' + esc(p.vol) + '"></label><label class="f">Автор для розмітки<input type="text" data-p="author" value="' + esc(p.author) + '"></label>' +
@@ -563,7 +563,7 @@ function openSettings() {
   }
   pForm();
   $('pSel').onchange = function () { cur = $('pSel').value; pForm(); };
-  $('pAdd').onclick = function () { var n = Object.assign({}, DEFAULT_PROFILE, { id: 'p' + Date.now().toString(36), name: 'Новий сателіт' }); draft.push(n); cur = n.id; $('pSel').innerHTML += '<option value="' + n.id + '" selected>' + esc(n.name) + '</option>'; $('pSel').value = n.id; pForm(); };
+  $('pAdd').onclick = function () { var n = Object.assign({}, DEFAULT_PROFILE, { id: 'p' + Date.now().toString(36), name: 'Новий сайт' }); draft.push(n); cur = n.id; $('pSel').innerHTML += '<option value="' + n.id + '" selected>' + esc(n.name) + '</option>'; $('pSel').value = n.id; pForm(); };
   [].slice.call(document.querySelectorAll('[data-check]')).forEach(function (b) {
     b.onclick = function () {
       var p = b.getAttribute('data-check'); keys[p] = $('k_' + p).value.trim();
@@ -592,7 +592,7 @@ $('openSettings').onclick = openSettings;
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('modalRoot').innerHTML) { $('modalRoot').innerHTML = ''; document.body.style.overflow = ''; } });
 
 function paintProfiles() {
-  $('profileSel').innerHTML = settings.profiles.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === settings.profileId ? ' selected' : '') + '>' + esc(p.name + (p.domain ? ' · ' + p.domain : '')) + '</option>'; }).join('') + '<option value="__new">+ Додати сателіт…</option>';
+  $('profileSel').innerHTML = settings.profiles.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === settings.profileId ? ' selected' : '') + '>' + esc(p.name + (p.domain ? ' · ' + p.domain : '')) + '</option>'; }).join('') + '<option value="__new">+ Додати сайт…</option>';
 }
 $('profileSel').onchange = function () {
   if ($('profileSel').value === '__new') { paintProfiles(); openSettings(); setTimeout(function () { var b = $('pAdd'); if (b) b.click(); }, 50); return; }
@@ -1007,7 +1007,7 @@ $('aiKeysBtn').onclick = function () {
     return ai({
       json: true, maxTokens: 2000,
       system: 'Ти SEO-спеціаліст із семантики. Відповідай лише JSON.',
-      user: 'Підбери ключі ' + lang + ' для новинної статті на сайт-сателіт.\nТема: ' + (S.story.title || '') + '\nСуть: ' + (S.factSummary || '') + '\nКут подачі: ' + ((S.angles[S.angle] || {}).title || '') + '\nСутності: ' + (S.entities || []).join(', ') + '\nПідказки Google (реальні запити): ' + (S.sug ? S.sug.google.join('; ') : '') + '\nФрази з джерел: ' + (S.sug ? S.sug.lsi.join('; ') : '') +
+      user: 'Підбери ключі ' + lang + ' для новинної статті.\nТема: ' + (S.story.title || '') + '\nСуть: ' + (S.factSummary || '') + '\nКут подачі: ' + ((S.angles[S.angle] || {}).title || '') + '\nСутності: ' + (S.entities || []).join(', ') + '\nПідказки Google (реальні запити): ' + (S.sug ? S.sug.google.join('; ') : '') + '\nФрази з джерел: ' + (S.sug ? S.sug.lsi.join('; ') : '') +
         '\nПоверни {"main":"основний ключ","extra":["3–5 додаткових"],"lsi":["8–10 LSI і тематичних сутностей"]}.\nПравила: основний і додаткові ключі — реальні пошукові формулювання, бажано з підказок Google; без вигаданих довгих фраз; LSI — терміни й сутності теми, не синоніми ключа.'
     });
   }).then(function (r) {
@@ -1082,7 +1082,7 @@ function tzText() {
   var out = [];
   out.push('# ТЗ для новинної статті' + (p.domain ? ' — ' + p.domain : ''), '', new Date().toLocaleDateString('uk-UA'), '');
   out.push('## Загальна інформація', '');
-  out.push('**Проєкт (сайт-сателіт):** ' + (p.domain || p.name));
+  out.push('**Проєкт (сайт):** ' + (p.domain || p.name));
   out.push('**Тема тексту (рекомендована):** ' + (t.theme1 || ''));
   if (t.theme2) out.push('або', t.theme2);
   out.push('**Мета тексту:** ' + (t.goal || ''));
@@ -1137,8 +1137,8 @@ $('tzAiBtn').onclick = function () {
   var ang = S.angles[S.angle] || DEFAULT_ANGLES[0];
   ai({
     json: true, maxTokens: 3000,
-    system: 'Ти SEO-спеціаліст, що пише ТЗ для копірайтера новин на сайти-сателіти. Відповідай лише JSON.',
-    user: 'Склади частини ТЗ ' + lang + ' мовою.\nПодія: ' + (S.factSummary || S.story.title) + '\nКут подачі: ' + ang.title + ' — ' + ang.idea + '\nОсновний ключ: ' + S.keys.main + '\nДодаткові: ' + lines(S.keys.extra).join(', ') + '\nLSI: ' + S.keys.lsi + '\nСайт-сателіт: ' + (profile().domain || profile().name) + '\nТональність: ' + (S.tz.tone || '') + '\nОбсяг: ' + (S.tz.vol || 2500) + ' символів без пробілів\nФакти:\n' + S.facts.map(function (f, i) { return (i + 1) + '. ' + f.text; }).join('\n') +
+    system: 'Ти SEO-спеціаліст, що пише ТЗ для копірайтера новинних статей. Відповідай лише JSON.',
+    user: 'Склади частини ТЗ ' + lang + ' мовою.\nПодія: ' + (S.factSummary || S.story.title) + '\nКут подачі: ' + ang.title + ' — ' + ang.idea + '\nОсновний ключ: ' + S.keys.main + '\nДодаткові: ' + lines(S.keys.extra).join(', ') + '\nLSI: ' + S.keys.lsi + '\nСайт: ' + (profile().domain || profile().name) + '\nТональність: ' + (S.tz.tone || '') + '\nОбсяг: ' + (S.tz.vol || 2500) + ' символів без пробілів\nФакти:\n' + S.facts.map(function (f, i) { return (i + 1) + '. ' + f.text; }).join('\n') +
       '\nПоверни {"theme1":"заголовок-тема з основним ключем","theme2":"альтернативна тема","goal":"мета тексту, 2–4 речення: що пояснити читачеві, які пункти розкрити","audience":"хто читач і що його турбує, 1–2 речення","title":"до 60 символів, основний ключ на початку","description":"150–160 символів із закликом до дії","structure":[{"lvl":"H2","h":"заголовок","what":"що написати, 1 речення"}]}\nПравила: 3–5 H2 під обсяг, 1–2 H2 у формі питання, ключ у кожному другому H2 природно; без вигаданих фактів; без кліше.'
   }).then(function (r) {
     var d = r.data;
