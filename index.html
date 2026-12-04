@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewsPane — новини для сайтів-сателітів</title>
+<meta name="description" content="Найрезонансніші новини за 72 години за рубриками, фактшит із джерел, ключі й LSI, ТЗ і готова стаття через OpenAI або Claude з перевіркою фактів і ключів.">
+<link rel="canonical" href="https://shevlyakova-seo.github.io/newspane/">
+<meta property="og:url" content="https://shevlyakova-seo.github.io/newspane/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NewsPane — від свіжої новини до перевіреної статті">
+<meta property="og:description" content="Від свіжої новини до перевіреної статті: теми, джерела, факти, ключі, ТЗ і генерація OpenAI або Claude.">
+<meta property="og:locale" content="uk_UA">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M9 22V10h3l8 8v-8h3v12h-3l-8-8v8z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NewsPane","url":"https://shevlyakova-seo.github.io/newspane/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"uk","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"description":"Радар найрезонансніших новин за рубриками, фактшит із кількох джерел, ключі та LSI, ТЗ за шаблоном SEO-фахівця і генерація статті через OpenAI або Claude з перевіркою."}
+</script>
+<style>
+:root{
+  --bg:#FFFFFF;--soft:#F5F7FB;--soft2:#EEF2F8;--line:#E3E8EF;--line2:#D3DAE5;
+  --ink:#0B1220;--ink2:#334155;--muted:#64748B;
+  --blue:#1D4ED8;--blue2:#1E40AF;--blue-bg:#EFF4FF;--blue-line:#C7D7FE;
+  --ok:#15803D;--ok-bg:#ECFDF3;--warn:#B45309;--warn-bg:#FFF7E6;--err:#B91C1C;--err-bg:#FEF2F2;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --r:12px;--shadow:0 1px 2px rgba(11,18,32,.06),0 4px 16px rgba(11,18,32,.04)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue-line);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+/* шапка */
+.top{background:#0B1220;color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #1E293B}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:14px}
+.brand small{font-weight:600;color:#94A3B8;font-size:13px}
+.top nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
+.top nav a{color:#CBD5E1;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:8px}
+.top nav a:hover{color:#fff;background:#1E293B}
+.top .sp{flex:1}
+.prov{display:inline-flex;background:#1E293B;border-radius:10px;padding:3px;gap:2px}
+.prov button{font:inherit;font-size:13px;font-weight:700;color:#CBD5E1;background:transparent;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.prov button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.prov button .dot{width:7px;height:7px;border-radius:50%;background:#64748B}
+.prov button .dot.on{background:#22C55E}
+.tbtn{font:inherit;font-size:13px;font-weight:700;color:#fff;background:transparent;border:1px solid #334155;border-radius:10px;padding:7px 12px;cursor:pointer}
+.tbtn:hover{border-color:#64748B}
+/* розкладка */
+.wrap{max-width:1320px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px}
+.steps{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.steps a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:14px}
+.steps a:hover{background:#fff}
+.steps a b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;border:1.5px solid var(--line2);color:var(--muted);background:#fff;flex:none}
+.steps a.done b{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps a.cur{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.steps a.cur b{border-color:var(--blue);color:var(--blue)}
+.steps a.cur.done b{color:#fff}
+.steps .hint{margin-top:14px;font-size:12.5px;color:var(--muted);padding:0 10px}
+main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero h1{margin:0 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--ink2);max-width:860px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;scroll-margin-top:80px}
+.card>header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.card h2{margin:0;font-size:19px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+.card h2 .n{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+.card h3{margin:0 0 8px;font-size:15px}
+.sub{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.locked{opacity:.55;pointer-events:none}
+.locked .lockmsg{display:block}
+.lockmsg{display:none;font-size:13px;color:var(--muted);margin-top:-6px;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);min-width:0}
+.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],input[type=password],input[type=number],select,textarea{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:9px 12px;min-height:42px;width:100%;min-width:0}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 16px;min-height:42px;cursor:pointer;border:1.5px solid var(--blue);background:var(--blue);color:#fff;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{background:var(--blue2);border-color:var(--blue2)}
+.btn.ghost{background:#fff;color:var(--blue);border-color:var(--blue-line)}
+.btn.ghost:hover{background:var(--blue-bg);border-color:var(--blue)}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+.btn.sm{font-size:13px;padding:6px 11px;min-height:34px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn .sp{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--blue-line)}
+.chip[aria-pressed=true]{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.chip.mini{font-size:12.5px;padding:4px 10px}
+.chip .x{color:var(--muted);font-weight:700}
+.status{font-size:13.5px;color:var(--ink2);min-height:20px}
+.status.err{color:var(--err)}
+.note{font-size:13px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft2);color:var(--ink2);white-space:nowrap}
+.badge.blue{background:var(--blue-bg);color:var(--blue)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.err{background:var(--err-bg);color:var(--err)}
+/* історії */
+.stories{display:flex;flex-direction:column;gap:10px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:#fff}
+.story:hover{border-color:var(--blue-line)}
+.story.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.story .rk{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--blue);background:var(--blue-bg);border-radius:10px;height:44px;display:grid;place-items:center}
+.story h3{margin:0 0 6px;font-size:15.5px;line-height:1.4}
+.story .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.story .srcs{font-size:12.5px;color:var(--muted);margin-top:6px}
+.story .act{display:flex;flex-direction:column;gap:6px}
+.scorebar{height:5px;border-radius:9px;background:var(--soft2);overflow:hidden;width:90px;display:inline-block;vertical-align:middle}
+.scorebar i{display:block;height:100%;background:var(--blue)}
+/* джерела */
+.src{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.src input{width:18px;height:18px;accent-color:var(--blue);margin-top:2px}
+.src b{font-size:14px}
+.src .u{font-family:var(--mono);font-size:12px;color:var(--muted);word-break:break-all}
+.list{display:flex;flex-direction:column;gap:8px}
+.facts{width:100%;border-collapse:collapse;font-size:14px}
+.facts th,.facts td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.facts th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+.facts td.n{font-family:var(--mono);color:var(--blue);font-weight:600;white-space:nowrap}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.angle{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;font-size:14px}
+.angle input{accent-color:var(--blue);margin-top:3px}
+.angle:has(input:checked){border-color:var(--blue);background:var(--blue-bg)}
+.angle b{display:block}
+.angle span{color:var(--ink2);font-size:13px}
+.pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto;margin:0}
+/* текст */
+.vtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.vtabs button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;cursor:pointer}
+.vtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.editor textarea{min-height:560px;font-family:var(--mono);font-size:13px}
+.preview{border:1px solid var(--line);border-radius:10px;padding:18px 22px;max-height:560px;overflow:auto;font-size:15px;line-height:1.65;background:#fff}
+.preview h1{font-size:24px;line-height:1.25;margin:0 0 12px}.preview h2{font-size:19px;margin:22px 0 8px}.preview h3{font-size:16px;margin:16px 0 6px}
+.preview p{margin:0 0 12px}.preview ul,.preview ol{margin:0 0 12px;padding-left:22px}
+.preview table{border-collapse:collapse;margin:0 0 12px;font-size:14px}.preview td,.preview th{border:1px solid var(--line);padding:6px 10px}
+.metaprev{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;margin-bottom:12px}
+.metaprev .t{color:#1a0dab;font-size:18px;line-height:1.3}
+.metaprev .u{color:#006621;font-size:13px}
+.metaprev .d{color:#4d5156;font-size:13.5px}
+/* перевірка */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ck .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ck.ok .ic{background:var(--ok-bg);color:var(--ok)}.ck.warn .ic{background:var(--warn-bg);color:var(--warn)}.ck.err .ic{background:var(--err-bg);color:var(--err)}.ck.info .ic{background:var(--blue-bg);color:var(--blue)}
+.ck b{font-size:14px}
+.ck p{margin:2px 0 0;font-size:13px;color:var(--ink2);word-break:break-word}
+.summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-bottom:12px}
+.summary .big{font-size:30px;font-weight:800;font-family:var(--mono)}
+/* модалка */
+.modal-bg{position:fixed;inset:0;background:rgba(11,18,32,.45);z-index:50;display:flex;justify-content:flex-end}
+.modal{width:min(640px,100vw);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.2)}
+.modal header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal header h2{margin:0;font-size:18px}
+.modal .body{overflow:auto;padding:18px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.modal section{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.icon{font:inherit;width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:16px;color:var(--ink2)}
+.icon:hover{border-color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0B1220;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1.5px dashed var(--line2);border-radius:12px;font-size:14px}
+.foot{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+@media (max-width:1100px){.editor{grid-template-columns:minmax(0,1fr)}.editor textarea{min-height:360px}}
+@media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.steps{position:static;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}.steps a{flex:none}.steps .hint{display:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.grid2,.grid3,.checks,.angles{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:36px minmax(0,1fr)}.story .rk{height:36px}.story .act{grid-column:2;flex-direction:row;flex-wrap:wrap}.top nav{display:none}.hero h1{font-size:24px}.card{padding:16px}.steps a span{display:none}}
+@media print{.top,.steps,.btn,.foot{display:none!important}.wrap{display:block}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><i aria-hidden="true">N</i>NewsPane <small>новини для сателітів</small></a>
+    <nav aria-label="Розділи">
+      <a href="#s1">Теми</a><a href="#s4">ТЗ</a><a href="#s5">Текст</a><a href="#s6">Перевірка</a>
+    </nav>
+    <span class="sp"></span>
+    <div class="prov" role="group" aria-label="Модель для генерації">
+      <button type="button" id="provOpenai" aria-pressed="false"><span class="dot" id="dotOpenai"></span>OpenAI</button>
+      <button type="button" id="provAnthropic" aria-pressed="true"><span class="dot" id="dotAnthropic"></span>Claude</button>
+    </div>
+    <button type="button" class="tbtn" id="openSettings">Налаштування</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="steps" aria-label="Кроки">
+    <a href="#s1" data-s="1"><b>1</b><span>Теми</span></a>
+    <a href="#s2" data-s="2"><b>2</b><span>Джерела й факти</span></a>
+    <a href="#s3" data-s="3"><b>3</b><span>Ключі та LSI</span></a>
+    <a href="#s4" data-s="4"><b>4</b><span>ТЗ</span></a>
+    <a href="#s5" data-s="5"><b>5</b><span>Текст</span></a>
+    <a href="#s6" data-s="6"><b>6</b><span>Перевірка й експорт</span></a>
+    <p class="hint">Прогрес зберігається в браузері. Можна закрити вкладку й повернутися.</p>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Від свіжої новини до перевіреної статті</h1>
+      <p>Оберіть рубрику, і інструмент покаже 10 найрезонансніших історій за останні дні. Далі збере факти з кількох джерел, підбере ключі й LSI, складе ТЗ і згенерує текст через OpenAI або Claude. Наприкінці перевірить цифри, ключі й унікальність.</p>
+    </section>
+
+    <!-- 1. ТЕМИ -->
+    <section class="card" id="s1" aria-labelledby="h1t">
+      <header><div><h2 id="h1t"><span class="n">1</span>Теми</h2><p class="sub">Резонанс = скільки видань написали + свіжість + пошуковий попит у Google Trends.</p></div>
+        <label class="f" style="min-width:220px">Сайт-сателіт<select id="profileSel"></select></label></header>
+      <div class="f" style="margin-bottom:8px">Рубрики</div>
+      <div class="chips" id="catChips" role="group" aria-label="Рубрики"></div>
+      <div class="row" style="margin-top:14px">
+        <label class="f" style="flex:1 1 260px">Свій запит <small>Необовʼязково: слова через пробіл або OR</small><input type="text" id="customQ" placeholder="наприклад: електромобілі OR зарядні станції"></label>
+        <label class="f" style="width:150px">Період<select id="hoursSel"><option value="24">24 години</option><option value="48">48 годин</option><option value="72" selected>72 години</option></select></label>
+        <label class="f" style="width:150px">Мова джерел<select id="langSel"><option value="uk" selected>Українська</option><option value="ru">Російська</option></select></label>
+        <button type="button" class="btn" id="findBtn" style="align-self:flex-end">Знайти теми</button>
+      </div>
+      <div class="status" id="s1status" role="status" aria-live="polite" style="margin-top:10px"></div>
+      <div class="stories" id="stories" style="margin-top:6px"></div>
+      <details style="margin-top:14px"><summary class="note" style="cursor:pointer;font-weight:600">Або почати з власної статті</summary>
+        <div class="row" style="margin-top:10px"><input type="url" id="ownUrl" placeholder="https://… адреса статті-основи" style="flex:1 1 320px"><button type="button" class="btn ghost" id="ownBtn">Взяти за основу</button></div>
+      </details>
+    </section>
+
+    <!-- 2. ДЖЕРЕЛА Й ФАКТИ -->
+    <section class="card locked" id="s2" aria-labelledby="h2t">
+      <header><div><h2 id="h2t"><span class="n">2</span>Джерела й факти</h2><p class="sub" id="storyTitle">Оберіть тему на кроці 1.</p></div></header>
+      <p class="lockmsg">Спершу оберіть тему.</p>
+      <div class="list" id="sources"></div>
+      <div class="row" style="margin-top:10px">
+        <input type="url" id="addSrcUrl" placeholder="https://… ще одне джерело" style="flex:1 1 300px">
+        <button type="button" class="btn ghost sm" id="addSrcBtn">Додати</button>
+        <button type="button" class="btn ghost sm" id="moreSrcBtn">Знайти ще джерела</button>
+      </div>
+      <div class="status" id="s2status" role="status" aria-live="polite" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <h3 style="margin:0">Фактшит</h3>
+        <div class="row"><button type="button" class="btn" id="factsBtn">Зібрати факти</button></div>
+      </div>
+      <p class="note" style="margin:6px 0 10px">Лише ці цифри, дати й цитати можна використовувати в тексті. Неточне видаліть, своє додайте.</p>
+      <div id="factsBox"></div>
+      <div class="row" style="margin-top:8px"><input type="text" id="addFact" placeholder="Додати факт вручну" style="flex:1 1 300px"><button type="button" class="btn ghost sm" id="addFactBtn">Додати</button></div>
+      <h3 style="margin:18px 0 8px">Кут подачі</h3>
+      <div class="angles" id="angles"><div class="empty" style="grid-column:1/-1">Зʼявиться після збору фактів.</div></div>
+    </section>
+
+    <!-- 3. КЛЮЧІ -->
+    <section class="card locked" id="s3" aria-labelledby="h3t">
+      <header><div><h2 id="h3t"><span class="n">3</span>Ключі та LSI</h2><p class="sub">Свої ключі або підказки: Google Autocomplete, фрази з джерел і пропозиція ШІ.</p></div>
+        <div class="row"><button type="button" class="btn ghost" id="suggestBtn">Підказки Google</button><button type="button" class="btn" id="aiKeysBtn">Запропонувати ШІ</button></div></header>
+      <p class="lockmsg">Спершу оберіть тему.</p>
+      <div class="grid3">
+        <label class="f">Основний ключ<input type="text" id="kMain" placeholder="наприклад: безвіз до Канади"></label>
+        <label class="f">Додаткові ключі <small>Кожен з нового рядка</small><textarea id="kExtra" rows="4"></textarea></label>
+        <label class="f">LSI і сутності <small>Через кому</small><textarea id="kLsi" rows="4"></textarea></label>
+      </div>
+      <div class="status" id="s3status" role="status" aria-live="polite" style="margin-top:10px"></div>
+      <div id="sugBox" style="margin-top:6px"></div>
+    </section>
+
+    <!-- 4. ТЗ -->
+    <section class="card locked" id="s4" aria-labelledby="h4t">
+      <header><div><h2 id="h4t"><span class="n">4</span>Технічне завдання</h2><p class="sub">Формат ваших ТЗ: шапка, ключі, правила, структура з «Що написати», вимоги до якості.</p></div>
+        <div class="row"><button type="button" class="btn" id="tzAiBtn">Заповнити ШІ</button><button type="button" class="btn ghost" id="tzCopy">Копіювати ТЗ</button><button type="button" class="btn ghost" id="tzDoc">Завантажити .doc</button></div></header>
+      <p class="lockmsg">Спершу оберіть тему.</p>
+      <div class="grid2">
+        <label class="f">Тема (варіант 1)<input type="text" id="tTheme1"></label>
+        <label class="f">Тема (варіант 2)<input type="text" id="tTheme2"></label>
+        <label class="f">Мета тексту<textarea id="tGoal" rows="3"></textarea></label>
+        <label class="f">Аудиторія<textarea id="tAud" rows="3"></textarea></label>
+        <label class="f">Тональність і стиль<input type="text" id="tTone"></label>
+        <label class="f">Тип контенту<input type="text" id="tType" value="новинна стаття для сайту-сателіта з посиланням на сайт клієнта"></label>
+        <label class="f">Title <small id="tTitleN">0 симв., норма до 60</small><input type="text" id="tTitle"></label>
+        <label class="f">Description <small id="tDescN">0 симв., норма 150–160</small><input type="text" id="tDesc"></label>
+      </div>
+      <div class="grid3" style="margin-top:14px">
+        <label class="f">Правила ключів<select id="tMode"><option value="external">Зовнішній текст: основний ключ 1 раз</option><option value="blog">Блог: основний ключ 4–6 разів</option></select></label>
+        <label class="f">Обсяг, символів без пробілів<input type="number" id="tVol" value="2500" min="800" step="100"></label>
+        <label class="f">Мова<select id="tLang"><option value="uk">Українська</option><option value="ru">Російська</option><option value="uk+ru">Українська + переклад російською</option></select></label>
+        <label class="f">Анкор<input type="text" id="tAnchor" placeholder="купити кондиціонер"></label>
+        <label class="f" style="grid-column:span 2">Сторінка для посилання<input type="url" id="tAnchorUrl" placeholder="https://site.ua/category/"></label>
+      </div>
+      <label class="f" style="margin-top:14px">Структура <small>Рядок на заголовок: «H2: заголовок | Що написати: …». H3 — з відступом «H3:»</small><textarea id="tStruct" rows="8" style="font-family:var(--mono);font-size:13px"></textarea></label>
+      <label class="f" style="margin-top:14px">Примітки <small>Заборонені слова, що не згадувати, особливості сайту</small><textarea id="tNotes" rows="3"></textarea></label>
+      <div class="status" id="s4status" role="status" aria-live="polite" style="margin-top:10px"></div>
+      <details style="margin-top:10px"><summary class="note" style="cursor:pointer;font-weight:600">Переглянути готове ТЗ</summary><pre class="pre" id="tzPreview" style="margin-top:10px"></pre></details>
+    </section>
+
+    <!-- 5. ТЕКСТ -->
+    <section class="card locked" id="s5" aria-labelledby="h5t">
+      <header><div><h2 id="h5t"><span class="n">5</span>Текст</h2><p class="sub">Генерація за ТЗ і фактшитом. Перемикач моделі — у шапці. Можна згенерувати обома й порівняти.</p></div>
+        <div class="row"><button type="button" class="btn" id="genBtn">Згенерувати</button><button type="button" class="btn ghost" id="genBothBtn">Обома моделями</button></div></header>
+      <p class="lockmsg">Спершу заповніть ТЗ.</p>
+      <div class="vtabs" role="tablist" aria-label="Версії тексту">
+        <button type="button" role="tab" id="vt-anthropic" aria-selected="true">Claude <span class="note" id="vtn-anthropic"></span></button>
+        <button type="button" role="tab" id="vt-openai" aria-selected="false">GPT <span class="note" id="vtn-openai"></span></button>
+      </div>
+      <div class="status" id="s5status" role="status" aria-live="polite" style="margin-bottom:8px"></div>
+      <div class="metaprev" id="serp" aria-label="Як виглядатиме в Google"></div>
+      <div class="editor">
+        <label class="f">Markdown <small>Можна редагувати вручну, перевірка оновиться сама</small><textarea id="artText" spellcheck="true"></textarea></label>
+        <div class="f">Перегляд<div class="preview" id="artPrev"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn ghost sm" id="fixBtn">Виправити за перевіркою</button>
+        <button type="button" class="btn ghost sm" id="ruBtn">Переклад російською</button>
+        <span class="note">Переклад зʼявиться окремою вкладкою.</span>
+      </div>
+      <div class="vtabs hidden" id="ruTabs" style="margin-top:14px"><button type="button" aria-selected="true">Російська версія</button></div>
+      <textarea id="ruText" class="hidden" style="min-height:300px;font-family:var(--mono);font-size:13px"></textarea>
+    </section>
+
+    <!-- 6. ПЕРЕВІРКА -->
+    <section class="card locked" id="s6" aria-labelledby="h6t">
+      <header><div><h2 id="h6t"><span class="n">6</span>Перевірка й експорт</h2><p class="sub">Оцінки наближені. Унікальність і «заспамленість» остаточно перевіряйте на text.ru, ймовірність ШІ — на gptzero.me.</p></div>
+        <div class="row"><button type="button" class="btn" id="copyHtml">Копіювати HTML</button><button type="button" class="btn ghost" id="dlHtml">.html</button><button type="button" class="btn ghost" id="dlMd">.md</button><button type="button" class="btn ghost" id="copyLd">JSON-LD</button><button type="button" class="btn ghost" id="saveHist">У історію</button></div></header>
+      <p class="lockmsg">Спершу згенеруйте текст.</p>
+      <div class="summary" id="ckSum"></div>
+      <div class="checks" id="checks"></div>
+      <h3 style="margin:18px 0 8px">Історія</h3>
+      <div class="list" id="history"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">© 2026 NewsPane · Автор: Зоя Шевлякова, SEO-спеціаліст · <a href="https://shevlyakova-seo.github.io/onepane/">Інші SEO-інструменти</a> · Ключі API зберігаються лише у вашому браузері й надсилаються напряму в OpenAI або Anthropic. · <a href="mailto:shevlyakova.seo@gmail.com">shevlyakova.seo@gmail.com</a></footer>
+
+<div id="modalRoot"></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+'use strict';
+var WORKER = 'https://onepane-audit.shevlyakova-seo.workers.dev';
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function lines(s) { return String(s || '').split(/\r?\n/).map(clean).filter(Boolean); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
+function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.add('hidden'); }, 3200); }
+function setStatus(id, text, err) { var el = $(id); el.textContent = text || ''; el.classList.toggle('err', !!err); }
+function busy(btn, on, label) {
+  if (!btn) return;
+  if (on) { btn._html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="sp" aria-hidden="true"></span>' + esc(label || 'Працюю…'); }
+  else { btn.disabled = false; if (btn._html) btn.innerHTML = btn._html; }
+}
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function ago(t) { var h = Math.max(0, (Date.now() - t) / 36e5); return h < 1 ? Math.max(1, Math.round(h * 60)) + ' хв тому' : Math.round(h) + ' год тому'; }
+function copy(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { toast('Скопійовано'); }, function () { fallbackCopy(text); });
+  fallbackCopy(text); return Promise.resolve();
+}
+function fallbackCopy(text) { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast('Скопійовано'); } catch (e) {} t.remove(); }
+function download(name, text, type) { var b = new Blob([text], { type: type || 'text/plain;charset=utf-8' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+/* ---------- текстові утиліти ---------- */
+var STOP = ('і й та або а але що як для на в у з із за до від по під над при про без через це цей ця ці той те ті його її їх ми ви вони він вона воно ти я мене вас нас яка який яке які щоб чи не ні так також ще вже бо адже тому тут там де коли котрий свій своя своє свої бути є був була було були може можна треба має мають всі весь вся усе все кожен кожна дуже більш більше менш тільки лише навіть саме ось ж же б би ' +
+  'и во с со к ко от о об что как это этот эта эти тот то его ее их они она оно меня который которая которое которые чтобы ли ни также еще уже потому здесь где когда быть есть был была было были нужно надо всё каждый очень более менее только лишь даже именно вот ' +
+  'the a an and or of to in on for with from by is are be this that it as at').split(/\s+/);
+var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
+function words(s) { return (String(s || '').toLowerCase().match(/[\p{L}\p{N}'’-]+/gu) || []).map(function (w) { return w.replace(/^['’-]+|['’-]+$/g, ''); }).filter(Boolean); }
+function stem(w) { w = w.toLowerCase(); if (w.length <= 4) return w; return w.replace(/(ями|ами|ові|еві|ого|ому|ими|ій|ою|ею|их|ів|ах|ях|ам|ям|ом|ем|ий|ій|ія|ію|ії|ей|ая|яя|ое|ее|ые|ие|ую|юю|ой|ых|их|ым|им|а|я|у|ю|і|и|е|о|ь|й|ї|є)$/, '').slice(0, 7); }
+function stems(s) { return words(s).filter(function (w) { return w.length > 2 && !STOPSET[w]; }).map(stem); }
+function noSpaces(s) { return String(s || '').replace(/\s/g, '').length; }
+function stripMd(md) { return String(md || '').replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^#{1,6}\s+/gm, '').replace(/[*_`>|]/g, '').replace(/^\s*[-+]\s+/gm, '').replace(/^\s*\d+\.\s+/gm, ''); }
+
+/* ---------- Markdown → HTML (простий, для статей) ---------- */
+function inline(s) {
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+function mdToHtml(md) {
+  var out = [], ls = String(md || '').replace(/\r/g, '').split('\n'), i = 0, list = null, para = [];
+  function flushP() { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } }
+  function flushL() { if (list) { out.push('<' + list.t + '>' + list.items.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</' + list.t + '>'); list = null; } }
+  while (i < ls.length) {
+    var l = ls[i];
+    var h = l.match(/^(#{1,4})\s+(.*)$/);
+    if (h) { flushP(); flushL(); out.push('<h' + h[1].length + '>' + inline(h[2]) + '</h' + h[1].length + '>'); i++; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l)) {
+      flushP(); flushL();
+      var rows = [];
+      while (i < ls.length && /^\s*\|.*\|\s*$/.test(ls[i])) { rows.push(ls[i]); i++; }
+      var cells = function (r) { return r.trim().replace(/^\||\|$/g, '').split('|').map(clean); };
+      var body = rows.filter(function (r) { return !/^\s*\|?\s*:?-{2,}/.test(r.replace(/\|/g, '|')) || /[^\s|:-]/.test(r); });
+      var head = cells(body[0] || ''), rest = body.slice(1).filter(function (r) { return /[^\s|:-]/.test(r); });
+      out.push('<table><thead><tr>' + head.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rest.map(function (r) { return '<tr>' + cells(r).map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>');
+      continue;
+    }
+    var ul = l.match(/^\s*[-*+]\s+(.*)$/), ol = l.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (ul || ol) { flushP(); var t = ul ? 'ul' : 'ol'; if (!list || list.t !== t) { flushL(); list = { t: t, items: [] }; } list.items.push((ul || ol)[1]); i++; continue; }
+    if (!clean(l)) { flushP(); flushL(); i++; continue; }
+    flushL(); para.push(clean(l)); i++;
+  }
+  flushP(); flushL();
+  return out.join('\n');
+}
+
+/* ---------- Worker ---------- */
+function viaWorker(url, extra) {
+  var q = WORKER + '/?robots=0&url=' + encodeURIComponent(url) + (extra || '');
+  return fetch(q).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok && !d.status) throw new Error(d.error || 'воркер відповів ' + r.status); return d; }); });
+}
+function resolveGoogle(link) {
+  if (!/news\.google\.com/.test(link)) return Promise.resolve(link);
+  return fetch(WORKER + '/?gnews=1&url=' + encodeURIComponent(link)).then(function (r) { return r.json(); }).then(function (d) { return d.resolved || ''; }).catch(function () { return ''; });
+}
+function parseXml(text) { var x = new DOMParser().parseFromString(text || '', 'application/xml'); return x.getElementsByTagName('parsererror').length ? null : x; }
+function tagText(el, name) { var n = el.getElementsByTagName(name)[0]; return n ? clean(n.textContent) : ''; }
+
+/* ---------- витяг тексту статті ---------- */
+function extractArticle(html, url) {
+  var doc = new DOMParser().parseFromString(html || '', 'text/html');
+  var meta = function (sel) { var m = doc.querySelector(sel); return m ? clean(m.getAttribute('content')) : ''; };
+  var title = meta('meta[property="og:title"]') || clean((doc.querySelector('h1') || doc.querySelector('title') || {}).textContent);
+  var published = meta('meta[property="article:published_time"]') || (doc.querySelector('time[datetime]') ? doc.querySelector('time[datetime]').getAttribute('datetime') : '');
+  [].slice.call(doc.querySelectorAll('script,style,noscript,template,svg,iframe,nav,header,footer,aside,form,figure figcaption,.related,.share,.social,.comments,[class*="banner" i],[class*="advert" i],[class*="subscribe" i]')).forEach(function (n) { n.remove(); });
+  var cand = [].slice.call(doc.querySelectorAll('article, [itemprop="articleBody"], .article-body, .article__body, .post-content, .entry-content, .news-text, main'));
+  if (!cand.length) cand = [doc.body];
+  var best = null, bestLen = 0;
+  // найщільніший блок абзаців
+  [].slice.call(doc.querySelectorAll('div, section, article, main')).concat(cand).forEach(function (el) {
+    var ps = [].slice.call(el.children).filter(function (c) { return c.tagName === 'P'; });
+    var len = ps.reduce(function (s, p) { return s + clean(p.textContent).length; }, 0);
+    if (len > bestLen) { bestLen = len; best = el; }
+  });
+  var root = best && bestLen > 400 ? best : (cand[0] || doc.body);
+  var paras = [].slice.call(root.querySelectorAll('p, li, h2, h3, blockquote')).map(function (p) { return clean(p.textContent); }).filter(function (t) { return t.length > 30; });
+  var text = paras.join('\n');
+  if (text.length < 300) text = clean(root ? root.textContent : '');
+  return { url: url, host: hostOf(url), title: title, published: published, text: text.slice(0, 20000), chars: noSpaces(text) };
+}
+
+/* =====================================================================
+   Налаштування, профілі сателітів, ШІ
+   ===================================================================== */
+var DEFAULT_PROFILE = { id: 'default', name: 'Загальний профіль', domain: '', lang: 'uk', tone: 'інформативна, жива, без канцеляризмів; дружня, але авторитетна', vol: 2500, mode: 'external', anchor: '', anchorUrl: '', author: 'Редакція', notes: '', cats: ['tech'] };
+var settings = load('np_settings', { provider: 'anthropic', remember: false, models: { openai: '', anthropic: '' }, profiles: [DEFAULT_PROFILE], profileId: 'default', feeds: '' });
+var keys = { openai: '', anthropic: '' };
+(function () {
+  var src = settings.remember ? localStorage : sessionStorage;
+  try { keys.openai = src.getItem('np_key_openai') || ''; keys.anthropic = src.getItem('np_key_anthropic') || ''; } catch (e) {}
+})();
+function saveSettings() { save('np_settings', settings); }
+function saveKeys() {
+  try {
+    ['openai', 'anthropic'].forEach(function (p) {
+      localStorage.removeItem('np_key_' + p); sessionStorage.removeItem('np_key_' + p);
+      if (keys[p]) (settings.remember ? localStorage : sessionStorage).setItem('np_key_' + p, keys[p]);
+    });
+  } catch (e) {}
+}
+function profile() { return settings.profiles.find(function (p) { return p.id === settings.profileId; }) || settings.profiles[0] || DEFAULT_PROFILE; }
+
+var PROV_NAME = { openai: 'GPT (OpenAI)', anthropic: 'Claude (Anthropic)' };
+function paintProvider() {
+  $('provOpenai').setAttribute('aria-pressed', settings.provider === 'openai');
+  $('provAnthropic').setAttribute('aria-pressed', settings.provider === 'anthropic');
+  $('dotOpenai').classList.toggle('on', !!keys.openai);
+  $('dotAnthropic').classList.toggle('on', !!keys.anthropic);
+  $('provOpenai').title = keys.openai ? 'Ключ OpenAI додано' : 'Ключ OpenAI не додано';
+  $('provAnthropic').title = keys.anthropic ? 'Ключ Anthropic додано' : 'Ключ Anthropic не додано';
+}
+$('provOpenai').onclick = function () { settings.provider = 'openai'; saveSettings(); paintProvider(); showVersion('openai'); };
+$('provAnthropic').onclick = function () { settings.provider = 'anthropic'; saveSettings(); paintProvider(); showVersion('anthropic'); };
+
+function listModels(p) {
+  if (!keys[p]) return Promise.reject(new Error('немає ключа'));
+  if (p === 'openai') {
+    return fetch('https://api.openai.com/v1/models', { headers: { Authorization: 'Bearer ' + keys.openai } }).then(apiJson).then(function (d) {
+      return (d.data || []).filter(function (m) { return /^(gpt|o\d|chatgpt)/i.test(m.id) && !/(audio|realtime|image|tts|transcribe|embedding|search|moderation|instruct|dall|codex|vision-preview)/i.test(m.id); })
+        .sort(function (a, b) { return (b.created || 0) - (a.created || 0); }).map(function (m) { return { id: m.id, name: m.id }; });
+    });
+  }
+  return fetch('https://api.anthropic.com/v1/models?limit=100', { headers: anthHeaders() }).then(apiJson).then(function (d) {
+    return (d.data || []).map(function (m) { return { id: m.id, name: m.display_name || m.id }; });
+  });
+}
+function anthHeaders() { return { 'x-api-key': keys.anthropic, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' }; }
+function apiJson(r) {
+  return r.json().catch(function () { return {}; }).then(function (d) {
+    if (!r.ok) {
+      var msg = (d.error && (d.error.message || d.error.type)) || 'помилка ' + r.status;
+      if (r.status === 401) msg = 'ключ не підходить (' + msg + ')';
+      if (r.status === 429) msg = 'ліміт запитів або немає коштів на рахунку (' + msg + ')';
+      throw new Error(msg);
+    }
+    return d;
+  });
+}
+function pickDefault(p, list) {
+  if (!list.length) return '';
+  if (p === 'anthropic') return (list.find(function (m) { return /sonnet/i.test(m.id); }) || list[0]).id;
+  return (list.find(function (m) { return /^gpt-\d/i.test(m.id) && !/mini|nano/i.test(m.id); }) || list[0]).id;
+}
+function ensureModel(p) {
+  if (settings.models[p]) return Promise.resolve(settings.models[p]);
+  return listModels(p).then(function (list) { var m = pickDefault(p, list); settings.models[p] = m; saveSettings(); if (!m) throw new Error('немає доступних моделей'); return m; });
+}
+
+/* Один виклик моделі. json=true — повертає обʼєкт. */
+function ai(opts, prov) {
+  var p = prov || settings.provider;
+  if (!keys[p]) return Promise.reject(new Error('Додайте ключ ' + (p === 'openai' ? 'OpenAI' : 'Anthropic') + ' у «Налаштуваннях».'));
+  return ensureModel(p).then(function (model) {
+    var req;
+    if (p === 'openai') {
+      var body = { model: model, messages: [{ role: 'system', content: opts.system }, { role: 'user', content: opts.user }] };
+      if (opts.json) body.response_format = { type: 'json_object' };
+      req = fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + keys.openai, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(apiJson).then(function (d) { return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || ''; });
+    } else {
+      req = fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: anthHeaders(), body: JSON.stringify({ model: model, max_tokens: opts.maxTokens || 8000, system: opts.system, messages: [{ role: 'user', content: opts.user }] }) })
+        .then(apiJson).then(function (d) { return (d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n'); });
+    }
+    return req.then(function (text) {
+      if (!opts.json) return { text: text, model: model, provider: p };
+      var a = text.indexOf('{'), b = text.lastIndexOf('}');
+      if (a === -1 || b <= a) throw new Error('модель не повернула JSON');
+      return { data: JSON.parse(text.slice(a, b + 1)), model: model, provider: p };
+    });
+  });
+}
+
+/* ---------- модалка налаштувань ---------- */
+function openSettings() {
+  var ps = settings.profiles;
+  var h = '<div class="modal-bg" id="mBg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><header><h2 id="mT">Налаштування</h2><button type="button" class="icon" id="mClose" aria-label="Закрити">✕</button></header><div class="body">' +
+    '<section><h3 style="margin:0">Ключі API</h3><p class="note" style="margin:0">Ключ зберігається лише у вашому браузері й іде напряму в OpenAI або Anthropic, без проміжних серверів. Не вставляйте ключ на чужому компʼютері.</p>' +
+    ['openai', 'anthropic'].map(function (p) {
+      return '<div class="grid2"><label class="f">' + (p === 'openai' ? 'OpenAI API key' : 'Anthropic API key') + ' <small>' + (p === 'openai' ? 'platform.openai.com → API keys' : 'console.anthropic.com → API Keys') + '</small><input type="password" id="k_' + p + '" value="' + esc(keys[p]) + '" autocomplete="off" placeholder="' + (p === 'openai' ? 'sk-…' : 'sk-ant-…') + '"></label>' +
+        '<label class="f">Модель<select id="m_' + p + '">' + (settings.models[p] ? '<option>' + esc(settings.models[p]) + '</option>' : '<option value="">автоматично</option>') + '</select></label></div>' +
+        '<div class="row"><button type="button" class="btn ghost sm" data-check="' + p + '">Перевірити ключ і завантажити моделі</button><span class="status" id="ks_' + p + '"></span></div>';
+    }).join('') +
+    '<label class="row" style="font-size:14px;gap:8px"><input type="checkbox" id="kRemember"' + (settings.remember ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:var(--blue)"> Запамʼятати ключі на цьому пристрої (інакше — до закриття вкладки)</label></section>' +
+    '<section><div class="row" style="justify-content:space-between"><h3 style="margin:0">Профілі сайтів-сателітів</h3><button type="button" class="btn ghost sm" id="pAdd">+ Профіль</button></div>' +
+    '<label class="f">Профіль<select id="pSel">' + ps.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === settings.profileId ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label><div id="pForm"></div></section>' +
+    '<section><h3 style="margin:0">Додаткові RSS-стрічки</h3><p class="note" style="margin:0">Прямі стрічки медіа: з них беруться повні тексти, якщо посилання Google News не розкодується. Кожна з нового рядка.</p><textarea id="feeds" rows="4" style="font-family:var(--mono);font-size:13px" placeholder="https://zn.ua/ukr/rss/full/">' + esc(settings.feeds || '') + '</textarea></section>' +
+    '<div class="row"><button type="button" class="btn" id="mSave">Зберегти</button><button type="button" class="btn ghost" id="mCancel">Скасувати</button></div>' +
+    '</div></div></div>';
+  $('modalRoot').innerHTML = h;
+  var draft = JSON.parse(JSON.stringify(ps)), cur = settings.profileId;
+  function pForm() {
+    var p = draft.find(function (x) { return x.id === cur; }) || draft[0];
+    $('pForm').innerHTML = '<div class="grid2">' +
+      '<label class="f">Назва<input type="text" data-p="name" value="' + esc(p.name) + '"></label><label class="f">Домен сателіта<input type="text" data-p="domain" value="' + esc(p.domain) + '" placeholder="news-site.com.ua"></label>' +
+      '<label class="f">Мова<select data-p="lang"><option value="uk"' + (p.lang === 'uk' ? ' selected' : '') + '>Українська</option><option value="ru"' + (p.lang === 'ru' ? ' selected' : '') + '>Російська</option><option value="uk+ru"' + (p.lang === 'uk+ru' ? ' selected' : '') + '>UA + RU</option></select></label>' +
+      '<label class="f">Правила ключів<select data-p="mode"><option value="external"' + (p.mode === 'external' ? ' selected' : '') + '>Зовнішній текст (ключ 1 раз)</option><option value="blog"' + (p.mode === 'blog' ? ' selected' : '') + '>Блог (ключ 4–6 разів)</option></select></label>' +
+      '<label class="f">Обсяг, символів без пробілів<input type="number" data-p="vol" value="' + esc(p.vol) + '"></label><label class="f">Автор для розмітки<input type="text" data-p="author" value="' + esc(p.author) + '"></label>' +
+      '<label class="f">Анкор<input type="text" data-p="anchor" value="' + esc(p.anchor) + '"></label><label class="f">Сторінка для посилання<input type="url" data-p="anchorUrl" value="' + esc(p.anchorUrl) + '"></label>' +
+      '</div><label class="f">Тональність<input type="text" data-p="tone" value="' + esc(p.tone) + '"></label><label class="f">Примітки й заборонені слова<textarea data-p="notes" rows="3">' + esc(p.notes) + '</textarea></label>' +
+      (draft.length > 1 ? '<div><button type="button" class="btn ghost sm" id="pDel">Видалити профіль</button></div>' : '');
+    [].slice.call($('pForm').querySelectorAll('[data-p]')).forEach(function (el) { el.oninput = function () { var k = el.getAttribute('data-p'); p[k] = k === 'vol' ? +el.value : el.value; if (k === 'name') { var o = $('pSel').querySelector('option[value="' + p.id + '"]'); if (o) o.textContent = el.value; } }; });
+    var del = $('pDel'); if (del) del.onclick = function () { draft = draft.filter(function (x) { return x !== p; }); cur = draft[0].id; $('pSel').innerHTML = draft.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join(''); pForm(); };
+  }
+  pForm();
+  $('pSel').onchange = function () { cur = $('pSel').value; pForm(); };
+  $('pAdd').onclick = function () { var n = Object.assign({}, DEFAULT_PROFILE, { id: 'p' + Date.now().toString(36), name: 'Новий сателіт' }); draft.push(n); cur = n.id; $('pSel').innerHTML += '<option value="' + n.id + '" selected>' + esc(n.name) + '</option>'; $('pSel').value = n.id; pForm(); };
+  [].slice.call(document.querySelectorAll('[data-check]')).forEach(function (b) {
+    b.onclick = function () {
+      var p = b.getAttribute('data-check'); keys[p] = $('k_' + p).value.trim();
+      var st = $('ks_' + p); st.textContent = 'Перевіряю…'; st.classList.remove('err');
+      listModels(p).then(function (list) {
+        var sel = $('m_' + p), def = settings.models[p] && list.some(function (m) { return m.id === settings.models[p]; }) ? settings.models[p] : pickDefault(p, list);
+        sel.innerHTML = list.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === def ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('');
+        st.textContent = 'Ключ працює, моделей: ' + list.length;
+      }).catch(function (e) { st.textContent = 'Не вдалося: ' + e.message; st.classList.add('err'); });
+    };
+  });
+  function close() { $('modalRoot').innerHTML = ''; document.body.style.overflow = ''; $('openSettings').focus(); }
+  $('mClose').onclick = close; $('mCancel').onclick = close;
+  $('mBg').onclick = function (e) { if (e.target === $('mBg')) close(); };
+  $('mSave').onclick = function () {
+    ['openai', 'anthropic'].forEach(function (p) { keys[p] = $('k_' + p).value.trim(); var v = $('m_' + p).value; if (v) settings.models[p] = v; });
+    settings.remember = $('kRemember').checked;
+    settings.profiles = draft; if (!draft.some(function (x) { return x.id === settings.profileId; })) settings.profileId = draft[0].id;
+    settings.feeds = $('feeds').value;
+    saveSettings(); saveKeys(); paintProvider(); paintProfiles(); close(); toast('Налаштування збережено');
+  };
+  document.body.style.overflow = 'hidden';
+  $('k_openai').focus();
+}
+$('openSettings').onclick = openSettings;
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('modalRoot').innerHTML) { $('modalRoot').innerHTML = ''; document.body.style.overflow = ''; } });
+
+function paintProfiles() {
+  $('profileSel').innerHTML = settings.profiles.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === settings.profileId ? ' selected' : '') + '>' + esc(p.name + (p.domain ? ' · ' + p.domain : '')) + '</option>'; }).join('') + '<option value="__new">+ Додати сателіт…</option>';
+}
+$('profileSel').onchange = function () {
+  if ($('profileSel').value === '__new') { paintProfiles(); openSettings(); setTimeout(function () { var b = $('pAdd'); if (b) b.click(); }, 50); return; }
+  settings.profileId = $('profileSel').value; saveSettings(); applyProfileToTz(true);
+};
+
+/* =====================================================================
+   Стан
+   ===================================================================== */
+var S = load('np_state', null) || {};
+function freshState() { return { cats: [profile().cats ? profile().cats[0] : 'tech'], hours: 72, lang: 'uk', customQ: '', stories: [], story: null, sources: [], facts: [], angles: [], angle: 0, keys: { main: '', extra: '', lsi: '' }, sug: null, tz: {}, versions: {}, ru: '', step: 1 }; }
+if (!S.cats) S = freshState();
+var saveT = 0;
+function persist() { clearTimeout(saveT); saveT = setTimeout(function () { var c = Object.assign({}, S); c.sources = (S.sources || []).map(function (s) { return Object.assign({}, s, { text: (s.text || '').slice(0, 12000) }); }); save('np_state', c); }, 400); }
+
+function unlock() {
+  var has = { 2: !!S.story, 3: !!S.story, 4: !!S.story, 5: !!(S.story && (S.tz.theme1 || S.keys.main)), 6: !!curText() };
+  [2, 3, 4, 5, 6].forEach(function (n) { $('s' + n).classList.toggle('locked', !has[n]); });
+  var done = { 1: !!S.story, 2: S.facts.length > 0, 3: !!S.keys.main, 4: !!S.tz.theme1, 5: !!curText(), 6: false };
+  [].slice.call(document.querySelectorAll('.steps a')).forEach(function (a) { var n = +a.getAttribute('data-s'); a.classList.toggle('done', !!done[n]); });
+}
+/* підсвітка поточного кроку при прокрутці */
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { var n = e.target.id.slice(1); [].slice.call(document.querySelectorAll('.steps a')).forEach(function (a) { a.classList.toggle('cur', a.getAttribute('data-s') === n); }); } }); }, { rootMargin: '-40% 0px -55% 0px' });
+  [1, 2, 3, 4, 5, 6].forEach(function (n) { io.observe($('s' + n)); });
+}
+
+/* =====================================================================
+   1. Радар новин
+   ===================================================================== */
+var CATS = [
+  { id: 'tech', name: 'Технології', topic: 'TECHNOLOGY', uk: 'смартфон OR гаджети OR "штучний інтелект" OR застосунок OR Apple OR Samsung OR Google', ru: 'смартфон OR гаджеты OR "искусственный интеллект" OR приложение OR Apple OR Samsung' },
+  { id: 'travel', name: 'Туризм', uk: 'туризм OR подорожі OR відпочинок OR курорт OR авіарейси OR туристи OR кордон', ru: 'туризм OR путешествия OR отдых OR курорт OR авиарейсы OR туристы' },
+  { id: 'fashion', name: 'Мода й краса', uk: 'мода OR "модні тренди" OR стиль OR косметика OR "догляд за шкірою" OR колекція', ru: 'мода OR "модные тренды" OR стиль OR косметика OR "уход за кожей"' },
+  { id: 'auto', name: 'Авто', uk: 'автомобіль OR електромобіль OR пальне OR ПДР OR розмитнення OR автосалон', ru: 'автомобиль OR электромобиль OR топливо OR ПДД OR растаможка' },
+  { id: 'health', name: 'Здоровʼя', topic: 'HEALTH', uk: 'здоровʼя OR лікарі OR МОЗ OR вакцина OR харчування OR вітаміни OR сон', ru: 'здоровье OR врачи OR Минздрав OR вакцина OR питание OR витамины' },
+  { id: 'home', name: 'Дім і ремонт', uk: 'ремонт OR інтерʼєр OR опалення OR "комунальні послуги" OR енергозбереження OR сад', ru: 'ремонт OR интерьер OR отопление OR "коммунальные услуги" OR энергосбережение' },
+  { id: 'realty', name: 'Нерухомість', uk: 'нерухомість OR "оренда квартир" OR новобудови OR іпотека OR житло', ru: 'недвижимость OR "аренда квартир" OR новостройки OR ипотека OR жилье' },
+  { id: 'money', name: 'Гроші й ціни', topic: 'BUSINESS', uk: '"курс долара" OR НБУ OR податки OR пенсії OR виплати OR ціни OR банки', ru: '"курс доллара" OR НБУ OR налоги OR пенсии OR выплаты OR цены OR банки' },
+  { id: 'kids', name: 'Діти й освіта', uk: 'школа OR освіта OR НМТ OR вступ OR батьки OR "дитячий садок"', ru: 'школа OR образование OR НМТ OR поступление OR родители' },
+  { id: 'food', name: 'Кулінарія', uk: 'рецепт OR страви OR "ціни на продукти" OR кулінарія OR кава', ru: 'рецепт OR блюда OR "цены на продукты" OR кулинария' },
+  { id: 'science', name: 'Наука', topic: 'SCIENCE', uk: 'науковці OR дослідження OR космос OR NASA OR відкриття', ru: 'ученые OR исследование OR космос OR NASA OR открытие' },
+  { id: 'show', name: 'Шоу-біз', topic: 'ENTERTAINMENT', uk: 'співачка OR актор OR кліп OR серіал OR фільм OR концерт', ru: 'певица OR актер OR клип OR сериал OR фильм OR концерт' },
+  { id: 'sport', name: 'Спорт', topic: 'SPORTS', uk: 'футбол OR збірна OR матч OR чемпіонат OR спортсмен', ru: 'футбол OR сборная OR матч OR чемпионат' }
+];
+function paintCats() {
+  $('catChips').innerHTML = CATS.map(function (c) { return '<button type="button" class="chip" data-c="' + c.id + '" aria-pressed="' + (S.cats.indexOf(c.id) !== -1) + '">' + esc(c.name) + '</button>'; }).join('');
+}
+$('catChips').onclick = function (e) {
+  var b = e.target.closest('[data-c]'); if (!b) return;
+  var id = b.getAttribute('data-c'), i = S.cats.indexOf(id);
+  if (i === -1) S.cats.push(id); else S.cats.splice(i, 1);
+  b.setAttribute('aria-pressed', i === -1); persist();
+};
+function gnLocale(lang) { return lang === 'ru' ? 'hl=ru&gl=UA&ceid=UA:ru' : 'hl=uk&gl=UA&ceid=UA:uk'; }
+function gnSearch(q, hours, lang) { var w = hours <= 24 ? '1d' : hours <= 48 ? '2d' : '3d'; return 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:' + w) + '&' + gnLocale(lang); }
+function gnTopic(t, lang) { return 'https://news.google.com/rss/headlines/section/topic/' + t + '?' + gnLocale(lang); }
+
+function parseFeed(xmlText, kind) {
+  var x = parseXml(xmlText); if (!x) return [];
+  var items = [].slice.call(x.getElementsByTagName('item'));
+  if (!items.length) items = [].slice.call(x.getElementsByTagName('entry'));
+  return items.map(function (it) {
+    var title = tagText(it, 'title'), link = tagText(it, 'link');
+    if (!link) { var l = it.getElementsByTagName('link')[0]; link = l ? l.getAttribute('href') || '' : ''; }
+    var srcEl = it.getElementsByTagName('source')[0];
+    var source = srcEl ? clean(srcEl.textContent) : '';
+    var srcUrl = srcEl ? srcEl.getAttribute('url') || '' : '';
+    var date = Date.parse(tagText(it, 'pubDate') || tagText(it, 'published') || tagText(it, 'updated')) || Date.now();
+    var descRaw = tagText(it, 'description');
+    var related = [];
+    if (kind === 'gn' && descRaw) {
+      var d = new DOMParser().parseFromString(descRaw, 'text/html');
+      [].slice.call(d.querySelectorAll('li')).forEach(function (li) { var a = li.querySelector('a'), f = li.querySelector('font'); if (a) related.push({ title: clean(a.textContent), link: a.getAttribute('href') || '', source: f ? clean(f.textContent) : '' }); });
+    }
+    if (kind === 'gn' && source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
+    var desc = kind === 'gn' ? '' : clean(new DOMParser().parseFromString(descRaw, 'text/html').body.textContent).slice(0, 400);
+    return { title: clean(title), link: link, source: source || hostOf(link), srcUrl: srcUrl, date: date, related: related, desc: desc, kind: kind };
+  }).filter(function (i) { return i.title; });
+}
+function fetchFeed(url, kind) { return viaWorker(url).then(function (d) { return d.status === 200 ? parseFeed(d.html, kind) : []; }).catch(function () { return []; }); }
+function fetchTrends() {
+  return viaWorker('https://trends.google.com/trending/rss?geo=UA').then(function (d) {
+    var x = parseXml(d.html); if (!x) return [];
+    return [].slice.call(x.getElementsByTagName('item')).map(function (it) {
+      var tr = it.getElementsByTagNameNS('*', 'approx_traffic')[0];
+      var traffic = tr ? parseInt(clean(tr.textContent).replace(/[^\d]/g, ''), 10) || 0 : 0;
+      return { q: tagText(it, 'title'), traffic: traffic, st: stems(tagText(it, 'title')) };
+    });
+  }).catch(function () { return []; });
+}
+
+function cluster(items, hours) {
+  var cut = Date.now() - hours * 36e5;
+  items = items.filter(function (i) { return i.date >= cut - 36e5; });
+  var stories = [];
+  items.forEach(function (it) {
+    var st = stems(it.title);
+    var best = null, bs = 0;
+    stories.forEach(function (s) {
+      var inter = st.filter(function (x) { return s.st.indexOf(x) !== -1; }).length;
+      var sc = inter / Math.max(1, Math.min(st.length, s.st.length));
+      if (sc > bs) { bs = sc; best = s; }
+    });
+    if (best && bs >= 0.6) { best.items.push(it); st.forEach(function (x) { if (best.st.indexOf(x) === -1 && best.st.length < 30) best.st.push(x); }); }
+    else stories.push({ title: it.title, st: st, items: [it] });
+  });
+  return stories;
+}
+function scoreStories(stories, trends, hours) {
+  stories.forEach(function (s) {
+    var outlets = {};
+    s.items.forEach(function (i) { outlets[i.source] = 1; i.related.forEach(function (r) { if (r.source) outlets[r.source] = 1; }); });
+    s.outlets = Object.keys(outlets).filter(Boolean);
+    s.newest = Math.max.apply(null, s.items.map(function (i) { return i.date; }));
+    var ageH = (Date.now() - s.newest) / 36e5;
+    var fresh = Math.max(0, 1 - ageH / hours);
+    s.trend = null;
+    trends.forEach(function (t) { if (t.st.length && t.st.every(function (x) { return s.st.indexOf(x) !== -1; }) && (!s.trend || t.traffic > s.trend.traffic)) s.trend = t; });
+    s.score = 3 * Math.log2(1 + s.outlets.length) + 4 * fresh + (s.trend ? 2 + Math.log10(1 + s.trend.traffic) : 0);
+    // заголовок: найкоротший інформативний серед джерел
+    s.title = s.items.map(function (i) { return i.title; }).sort(function (a, b) { return Math.abs(a.length - 85) - Math.abs(b.length - 85); })[0];
+  });
+  var max = Math.max.apply(null, stories.map(function (s) { return s.score; }).concat([1]));
+  stories.forEach(function (s) { s.pct = Math.round(s.score / max * 100); });
+  return stories.sort(function (a, b) { return b.score - a.score; });
+}
+
+$('findBtn').onclick = function () {
+  var btn = this;
+  S.hours = +$('hoursSel').value; S.lang = $('langSel').value; S.customQ = $('customQ').value.trim();
+  var cats = CATS.filter(function (c) { return S.cats.indexOf(c.id) !== -1; });
+  if (!cats.length && !S.customQ) { setStatus('s1status', 'Оберіть хоча б одну рубрику або впишіть свій запит.', true); return; }
+  busy(btn, true, 'Шукаю…'); setStatus('s1status', 'Збираю новини з Google News і тренди Google…');
+  var jobs = [];
+  cats.forEach(function (c) {
+    jobs.push(fetchFeed(gnSearch(c[S.lang] || c.uk, S.hours, S.lang), 'gn'));
+    if (c.topic) jobs.push(fetchFeed(gnTopic(c.topic, S.lang), 'gn'));
+  });
+  if (S.customQ) jobs.push(fetchFeed(gnSearch(S.customQ, S.hours, S.lang), 'gn'));
+  Promise.all([Promise.all(jobs), fetchTrends()]).then(function (r) {
+    var items = [].concat.apply([], r[0]);
+    var seen = {}; items = items.filter(function (i) { var k = i.title.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+    if (!items.length) { setStatus('s1status', 'Новин не знайдено. Спробуйте інші рубрики або довший період.', true); return; }
+    var stories = scoreStories(cluster(items, S.hours), r[1], S.hours).slice(0, 10);
+    S.stories = stories.map(function (s) { return { title: s.title, outlets: s.outlets, newest: s.newest, trend: s.trend ? { q: s.trend.q, traffic: s.trend.traffic } : null, pct: s.pct, items: s.items.slice(0, 12).map(function (i) { return { title: i.title, link: i.link, source: i.source, date: i.date, related: i.related.slice(0, 8) }; }) }; });
+    persist(); paintStories();
+    setStatus('s1status', 'Проаналізовано ' + items.length + ' ' + plural(items.length, 'публікацію', 'публікації', 'публікацій') + (r[1].length ? ' і ' + r[1].length + ' трендів Google' : '') + '. Топ-10 за резонансом:');
+  }).catch(function (e) { setStatus('s1status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
+};
+function paintStories() {
+  var box = $('stories');
+  if (!S.stories || !S.stories.length) { box.innerHTML = ''; return; }
+  box.innerHTML = S.stories.map(function (s, i) {
+    var sel = S.story && S.story.title === s.title;
+    return '<article class="story' + (sel ? ' sel' : '') + '"><div class="rk">' + (i + 1) + '</div><div><h3>' + esc(s.title) + '</h3><div class="meta">' +
+      '<span class="badge blue">' + s.outlets.length + ' ' + plural(s.outlets.length, 'видання', 'видання', 'видань') + '</span><span class="badge">' + ago(s.newest) + '</span>' +
+      (s.trend ? '<span class="badge warn" title="Google Trends: ' + esc(s.trend.q) + '">У трендах: ' + (s.trend.traffic ? s.trend.traffic.toLocaleString('uk-UA') + '+ пошуків' : esc(s.trend.q)) + '</span>' : '') +
+      '<span class="note">резонанс</span><span class="scorebar" aria-label="Резонанс ' + s.pct + '%"><i style="width:' + s.pct + '%"></i></span></div>' +
+      '<div class="srcs">' + esc(s.outlets.slice(0, 6).join(' · ')) + (s.outlets.length > 6 ? ' …' : '') + '</div></div>' +
+      '<div class="act"><button type="button" class="btn sm" data-take="' + i + '">' + (sel ? 'Обрано' : 'Взяти в роботу') + '</button>' +
+      (s.items[0] ? '<a class="btn ghost sm" href="' + esc(s.items[0].link) + '" target="_blank" rel="noopener">Читати</a>' : '') + '</div></article>';
+  }).join('');
+}
+$('stories').onclick = function (e) {
+  var b = e.target.closest('[data-take]'); if (!b) return;
+  takeStory(S.stories[+b.getAttribute('data-take')]);
+};
+$('ownBtn').onclick = function () {
+  var u = $('ownUrl').value.trim();
+  if (!/^https?:\/\//i.test(u)) { setStatus('s1status', 'Вставте повну адресу статті, що починається з https://', true); return; }
+  takeStory({ title: '', outlets: [hostOf(u)], newest: Date.now(), items: [{ title: '', link: u, source: hostOf(u), date: Date.now(), related: [] }], own: true });
+};
+
+/* =====================================================================
+   2. Джерела й факти
+   ===================================================================== */
+var feedCache = null;
+function directFeedItems() {
+  if (feedCache) return Promise.resolve(feedCache);
+  var urls = lines(settings.feeds).filter(function (u) { return /^https?:\/\//.test(u); }).slice(0, 12);
+  return Promise.all(urls.map(function (u) { return fetchFeed(u, 'rss'); })).then(function (r) { feedCache = [].concat.apply([], r); return feedCache; });
+}
+function matchInFeeds(title) {
+  var st = stems(title);
+  if (!st.length) return Promise.resolve('');
+  return directFeedItems().then(function (items) {
+    var best = '', bs = 0;
+    items.forEach(function (i) { var s2 = stems(i.title); var inter = st.filter(function (x) { return s2.indexOf(x) !== -1; }).length; var sc = inter / Math.max(1, Math.min(st.length, s2.length)); if (sc > bs) { bs = sc; best = i.link; } });
+    return bs >= 0.7 ? best : '';
+  });
+}
+
+function takeStory(story) {
+  if (Object.keys(S.versions || {}).length && !confirm('Почати нову тему? Поточний текст лишиться в історії, якщо ви його туди зберегли.')) return;
+  S.story = { title: story.title, outlets: story.outlets, newest: story.newest, trend: story.trend, own: !!story.own };
+  S.sources = []; S.facts = []; S.angles = []; S.angle = 0; S.versions = {}; S.ru = ''; S.sug = null;
+  S.keys = { main: '', extra: '', lsi: '' }; S.tz = {};
+  var seen = {};
+  var add = function (it) { var k = (it.source || hostOf(it.link)).toLowerCase(); if (!it.link || seen[k] || S.sources.length >= 6) return; seen[k] = 1; S.sources.push({ title: it.title, gLink: it.link, source: it.source, url: '', status: 'wait', text: '', chars: 0, use: true }); };
+  (story.items || []).forEach(add);
+  (story.items || []).forEach(function (it) { (it.related || []).forEach(add); });
+  ['tTheme1', 'tTheme2', 'tGoal', 'tAud', 'tTitle', 'tDesc', 'tStruct'].forEach(function (id) { $(id).value = ''; });
+  applyProfileToTz(true);
+  persist(); paintStories(); paintAll();
+  location.hash = '#s2';
+  loadSources(S.sources.filter(function (s) { return s.status === 'wait'; }));
+}
+function loadSources(list) {
+  setStatus('s2status', 'Завантажую тексти джерел…');
+  var i = 0, done = 0;
+  function next() {
+    if (i >= list.length) return Promise.resolve();
+    var s = list[i++];
+    s.status = 'load'; paintSources();
+    return resolveGoogle(s.gLink).then(function (u) { return u || matchInFeeds(s.title); }).then(function (u) {
+      if (!u) { s.status = 'nourl'; return; }
+      s.url = u;
+      return viaWorker(u).then(function (d) {
+        if (d.blocked) { s.status = 'blocked'; return; }
+        if (!d.html) { s.status = 'err'; s.err = 'статус ' + d.status; return; }
+        var a = extractArticle(d.html, d.finalUrl || u);
+        s.url = d.finalUrl || u; s.text = a.text; s.chars = a.chars; s.published = a.published; s.host = a.host;
+        if (!s.title) s.title = a.title;
+        if (!s.source) s.source = a.host;
+        s.status = a.chars >= 300 ? 'ok' : 'short';
+      });
+    }).catch(function (e) { s.status = 'err'; s.err = e.message; }).then(function () {
+      done++; paintSources(); persist(); setStatus('s2status', 'Завантажено ' + done + ' з ' + list.length + '…'); return next();
+    });
+  }
+  return Promise.all([next(), sleep(250).then(next)]).then(function () {
+    if (S.story && !S.story.title) { var f = S.sources.find(function (s) { return s.title; }); if (f) S.story.title = f.title; }
+    var ok = S.sources.filter(function (s) { return s.status === 'ok'; }).length;
+    setStatus('s2status', ok ? 'Готово: тексти отримано з ' + ok + ' ' + plural(ok, 'джерела', 'джерел', 'джерел') + '. Перевірте список і зберіть факти.' : 'Жодного тексту отримати не вдалося. Додайте адресу статті вручну.', !ok);
+    paintAll(); persist();
+  });
+}
+var ST_LABEL = { wait: ['в черзі', ''], load: ['завантажую', 'blue'], ok: ['текст отримано', 'ok'], short: ['мало тексту', 'warn'], nourl: ['не вдалося відкрити', 'warn'], blocked: ['сайт блокує', 'err'], err: ['помилка', 'err'] };
+function paintSources() {
+  var box = $('sources');
+  $('storyTitle').textContent = S.story ? (S.story.title || 'Власна стаття') : 'Оберіть тему на кроці 1.';
+  if (!S.sources.length) { box.innerHTML = S.story ? '<div class="empty">Немає джерел. Додайте адресу статті нижче.</div>' : ''; return; }
+  box.innerHTML = S.sources.map(function (s, i) {
+    var l = ST_LABEL[s.status] || ['', ''];
+    return '<div class="src"><input type="checkbox" data-use="' + i + '"' + (s.use ? ' checked' : '') + ' aria-label="Використовувати джерело"' + (s.status !== 'ok' && s.status !== 'short' ? ' disabled' : '') + '><div><b>' + (i === 0 ? '<span class="badge blue" style="margin-right:6px">основа</span>' : '') + esc(s.title || s.url || s.gLink) + '</b>' +
+      '<div class="u">' + esc(s.source || '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(hostOf(s.url)) + '</a>' : '') + (s.chars ? ' · ' + s.chars.toLocaleString('uk-UA') + ' симв.' : '') + '</div></div>' +
+      '<div class="row" style="gap:6px"><span class="badge ' + l[1] + '">' + l[0] + '</span>' + (i ? '<button type="button" class="btn ghost sm" data-base="' + i + '">Зробити основою</button>' : '') + (s.status === 'nourl' ? '<button type="button" class="btn ghost sm" data-paste="' + i + '">Вставити URL</button>' : '') + '<button type="button" class="icon" data-del="' + i + '" aria-label="Прибрати джерело">✕</button></div></div>';
+  }).join('');
+}
+$('sources').onclick = function (e) {
+  var t = e.target;
+  if (t.hasAttribute('data-use')) { S.sources[+t.getAttribute('data-use')].use = t.checked; persist(); return; }
+  var b = t.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-del')) { S.sources.splice(+b.getAttribute('data-del'), 1); paintSources(); persist(); }
+  if (b.hasAttribute('data-base')) { var i = +b.getAttribute('data-base'); S.sources.unshift(S.sources.splice(i, 1)[0]); paintSources(); persist(); }
+  if (b.hasAttribute('data-paste')) { var s = S.sources[+b.getAttribute('data-paste')]; var u = prompt('Адреса цієї статті на сайті видання:'); if (u && /^https?:\/\//.test(u)) { s.gLink = u; loadSources([s]); } }
+};
+$('addSrcBtn').onclick = function () {
+  var u = $('addSrcUrl').value.trim();
+  if (!/^https?:\/\//i.test(u)) { setStatus('s2status', 'Вставте повну адресу, що починається з https://', true); return; }
+  var s = { title: '', gLink: u, source: hostOf(u), url: '', status: 'wait', text: '', chars: 0, use: true };
+  S.sources.push(s); $('addSrcUrl').value = ''; paintSources(); loadSources([s]);
+};
+$('moreSrcBtn').onclick = function () {
+  if (!S.story) return;
+  var btn = this; busy(btn, true, 'Шукаю…');
+  var w = words(S.story.title).filter(function (x) { return x.length > 3 && !STOPSET[x]; }).slice(0, 6).join(' ');
+  fetchFeed(gnSearch(w, 72, S.lang), 'gn').then(function (items) {
+    var have = {}; S.sources.forEach(function (s) { have[(s.source || '').toLowerCase()] = 1; });
+    var add = items.filter(function (i) { return !have[(i.source || '').toLowerCase()]; }).slice(0, 4).map(function (i) { return { title: i.title, gLink: i.link, source: i.source, url: '', status: 'wait', text: '', chars: 0, use: true }; });
+    if (!add.length) { setStatus('s2status', 'Нових джерел не знайдено.'); return; }
+    S.sources = S.sources.concat(add); paintSources(); return loadSources(add);
+  }).then(function () { busy(btn, false); }, function () { busy(btn, false); });
+};
+
+function usedSources() { return S.sources.filter(function (s) { return s.use && s.text; }); }
+function sourcesBlock(max) {
+  return usedSources().map(function (s, i) { return '[' + (i + 1) + '] ' + (s.source || s.host) + ' — ' + (s.title || '') + '\nURL: ' + s.url + (s.published ? '\nДата: ' + s.published : '') + '\n' + s.text.slice(0, max || 6000); }).join('\n\n---\n\n');
+}
+var DEFAULT_ANGLES = [
+  { title: 'Новина як є', idea: 'Що сталося, коли, кого стосується, що буде далі.' },
+  { title: 'Практичний кут', idea: 'Що ця новина змінює для читача і що йому робити.' },
+  { title: 'Пояснення', idea: 'Розібрати складну тему простими словами з контекстом.' },
+  { title: 'Цифри й порівняння', idea: 'Таблиця або порівняння до/після, у різних регіонах чи країнах.' },
+  { title: 'Евергрін-огляд', idea: 'Подати новину як привід для корисного матеріалу, що житиме місяцями.' }
+];
+function heuristicFacts() {
+  var out = [], seen = {};
+  usedSources().forEach(function (s, si) {
+    s.text.split(/(?<=[.!?])\s+/).forEach(function (sent) {
+      var t = clean(sent);
+      if (t.length < 40 || t.length > 260) return;
+      if (!/\d/.test(t) && !/[«"“]/.test(t)) return;
+      var k = stems(t).slice(0, 6).join(' ');
+      if (seen[k]) return; seen[k] = 1;
+      out.push({ text: t, src: si + 1, type: /[«"“]/.test(t) && !/\d/.test(t) ? 'цитата' : 'факт' });
+    });
+  });
+  return out.slice(0, 15);
+}
+$('factsBtn').onclick = function () {
+  var btn = this;
+  if (!usedSources().length) { setStatus('s2status', 'Немає жодного джерела з текстом.', true); return; }
+  var p = settings.provider;
+  if (!keys[p]) {
+    S.facts = heuristicFacts(); S.angles = DEFAULT_ANGLES.slice(); paintFacts(); persist(); unlock();
+    setStatus('s2status', 'Ключ ШІ не додано, тому факти зібрано автоматично: речення з цифрами й цитатами. З ключем вийде точніше.');
+    return;
+  }
+  busy(btn, true, 'Збираю факти…');
+  var lang = (S.tz.lang || profile().lang || 'uk').indexOf('ru') === 0 ? 'російською' : 'українською';
+  ai({
+    json: true, maxTokens: 4000,
+    system: 'Ти випусковий редактор новин. Працюєш лише з наданими текстами джерел і нічого не вигадуєш. Відповідай лише JSON.',
+    user: 'Склади фактшит події ' + lang + ' мовою.\nПоверни JSON: {"summary":"2–3 речення, що сталося","event_date":"дата події з текстів або порожньо","facts":[{"text":"конкретний факт з цифрою, датою, назвою чи місцем","src":номер_джерела}],"quotes":[{"text":"дослівна цитата","who":"хто сказав","src":номер}],"entities":["назви, бренди, місця, люди"],"angles":[{"title":"назва кута подачі","idea":"1 речення, як подати новину"}]}\n' +
+      'Правила: 8–15 фактів; кожен факт має бути в джерелі з указаним номером; цифри переписуй точно; без оцінок. 5 кутів подачі: новина як є, практичний для читача, пояснення, цифри/порівняння, евергрін-огляд.\n\nДЖЕРЕЛА:\n' + sourcesBlock(6000)
+  }).then(function (r) {
+    var d = r.data;
+    S.factSummary = d.summary || ''; S.eventDate = d.event_date || ''; S.entities = d.entities || [];
+    S.facts = (d.facts || []).map(function (f) { return { text: clean(f.text), src: +f.src || 1, type: 'факт' }; })
+      .concat((d.quotes || []).map(function (q) { return { text: '«' + clean(q.text).replace(/^[«"]|[»"]$/g, '') + '»' + (q.who ? ' — ' + clean(q.who) : ''), src: +q.src || 1, type: 'цитата' }; }));
+    S.angles = (d.angles && d.angles.length ? d.angles : DEFAULT_ANGLES).slice(0, 6);
+    if (!S.story.title && d.summary) S.story.title = d.summary.split('.')[0];
+    paintFacts(); persist(); unlock();
+    setStatus('s2status', 'Фактшит готовий (' + PROV_NAME[r.provider] + ', ' + r.model + '). Перевірте факти й оберіть кут подачі.');
+  }).catch(function (e) { setStatus('s2status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
+};
+function paintFacts() {
+  var box = $('factsBox');
+  if (!S.facts.length) { box.innerHTML = '<div class="empty">Натисніть «Зібрати факти».</div>'; }
+  else box.innerHTML = (S.factSummary ? '<p style="margin:0 0 10px"><b>Суть:</b> ' + esc(S.factSummary) + (S.eventDate ? ' <span class="badge">' + esc(S.eventDate) + '</span>' : '') + '</p>' : '') +
+    '<div class="tblwrap"><table class="facts"><thead><tr><th>#</th><th>Факт</th><th>Джерело</th><th></th></tr></thead><tbody>' + S.facts.map(function (f, i) {
+      var s = usedSources()[f.src - 1];
+      return '<tr><td class="n">' + (i + 1) + '</td><td>' + (f.type === 'цитата' ? '<span class="badge" style="margin-right:6px">цитата</span>' : '') + esc(f.text) + '</td><td class="note">' + esc(s ? (s.source || s.host) : f.src === 0 ? 'вручну' : '[' + f.src + ']') + '</td><td><button type="button" class="icon" data-fdel="' + i + '" aria-label="Видалити факт">✕</button></td></tr>';
+    }).join('') + '</tbody></table></div>';
+  var ab = $('angles');
+  if (!S.angles.length) { ab.innerHTML = '<div class="empty" style="grid-column:1/-1">Зʼявиться після збору фактів.</div>'; return; }
+  ab.innerHTML = S.angles.map(function (a, i) { return '<label class="angle"><input type="radio" name="angle" value="' + i + '"' + (S.angle === i ? ' checked' : '') + '><span><b>' + esc(a.title) + '</b><span>' + esc(a.idea) + '</span></span></label>'; }).join('');
+}
+$('factsBox').onclick = function (e) { var b = e.target.closest('[data-fdel]'); if (b) { S.facts.splice(+b.getAttribute('data-fdel'), 1); paintFacts(); persist(); } };
+$('angles').onchange = function (e) { if (e.target.name === 'angle') { S.angle = +e.target.value; persist(); } };
+$('addFactBtn').onclick = function () { var t = clean($('addFact').value); if (!t) return; S.facts.push({ text: t, src: 0, type: 'факт' }); $('addFact').value = ''; paintFacts(); persist(); unlock(); };
+
+/* =====================================================================
+   3. Ключі
+   ===================================================================== */
+function suggest(q) {
+  var hl = S.lang === 'ru' ? 'ru' : 'uk';
+  return viaWorker('https://suggestqueries.google.com/complete/search?client=firefox&hl=' + hl + '&gl=ua&q=' + encodeURIComponent(q)).then(function (d) {
+    try { var j = JSON.parse(d.html); return (j[1] || []).map(clean); } catch (e) { return []; }
+  }).catch(function () { return []; });
+}
+function sourceLsi() {
+  var keyStems = {}; stems($('kMain').value + ' ' + $('kExtra').value).forEach(function (s) { keyStems[s] = 1; });
+  var map = {};
+  usedSources().forEach(function (s, si) {
+    var seen = {};
+    s.text.split(/[.!?;:\n]+/).forEach(function (sent) {
+      var w = words(sent).filter(function (x) { return !/\d/.test(x); });
+      for (var i = 0; i < w.length - 1; i++) {
+        var a = w[i], b = w[i + 1];
+        if (a.length < 3 || b.length < 3 || STOPSET[a] || STOPSET[b]) continue;
+        if (keyStems[stem(a)] && keyStems[stem(b)]) continue;
+        var k = stem(a) + ' ' + stem(b);
+        if (!map[k]) map[k] = { term: a + ' ' + b, n: 0, src: {} };
+        map[k].n++; if (!seen[k]) { map[k].src[si] = 1; seen[k] = 1; }
+      }
+    });
+  });
+  var need = Math.min(2, usedSources().length);
+  return Object.keys(map).map(function (k) { return { term: map[k].term, n: map[k].n, s: Object.keys(map[k].src).length }; }).filter(function (m) { return m.s >= need && m.n >= 2; }).sort(function (a, b) { return b.s - a.s || b.n - a.n; }).slice(0, 20).map(function (m) { return m.term; });
+}
+function seeds() {
+  var out = [];
+  if (clean($('kMain').value)) out.push(clean($('kMain').value));
+  (S.entities || []).slice(0, 3).forEach(function (e) { out.push(e); });
+  var w = words(S.story && S.story.title || '').filter(function (x) { return x.length > 3 && !STOPSET[x]; });
+  if (w.length >= 2) out.push(w.slice(0, 2).join(' '));
+  if (w.length >= 4) out.push(w.slice(2, 4).join(' '));
+  var seen = {}; return out.filter(function (x) { x = x.toLowerCase(); if (seen[x]) return false; seen[x] = 1; return true; }).slice(0, 5);
+}
+$('suggestBtn').onclick = function () {
+  var btn = this; busy(btn, true, 'Збираю…');
+  var sd = seeds();
+  Promise.all(sd.map(suggest)).then(function (r) {
+    var all = [], seen = {};
+    r.forEach(function (list) { list.forEach(function (x) { var k = x.toLowerCase(); if (!seen[k]) { seen[k] = 1; all.push(x); } }); });
+    S.sug = { google: all.slice(0, 30), lsi: sourceLsi(), seeds: sd };
+    paintSug(); persist();
+    setStatus('s3status', all.length ? 'Підказки Google за запитами: ' + sd.join(', ') + '. Клік додає фразу: перша — в основний ключ, далі — в додаткові.' : 'Google не дав підказок за цими словами. Впишіть основний ключ вручну й спробуйте ще раз.');
+  }).then(function () { busy(btn, false); });
+};
+function paintSug() {
+  var s = S.sug; if (!s) { $('sugBox').innerHTML = ''; return; }
+  $('sugBox').innerHTML = (s.google.length ? '<h3 style="margin:10px 0 8px">Що шукають у Google</h3><div class="chips">' + s.google.map(function (x) { return '<button type="button" class="chip mini" data-k="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
+    (s.lsi.length ? '<h3 style="margin:14px 0 8px">Фрази з джерел (кандидати в LSI)</h3><div class="chips">' + s.lsi.map(function (x) { return '<button type="button" class="chip mini" data-l="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '');
+}
+$('sugBox').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-k')) { var k = b.getAttribute('data-k'); if (!clean($('kMain').value)) $('kMain').value = k; else if (lines($('kExtra').value).indexOf(k) === -1) $('kExtra').value = (lines($('kExtra').value).concat([k])).join('\n'); }
+  if (b.hasAttribute('data-l')) { var l = b.getAttribute('data-l'); var cur = $('kLsi').value.split(',').map(clean).filter(Boolean); if (cur.indexOf(l) === -1) cur.push(l); $('kLsi').value = cur.join(', '); }
+  b.setAttribute('aria-pressed', 'true'); readKeys();
+};
+['kMain', 'kExtra', 'kLsi'].forEach(function (id) { $(id).addEventListener('input', readKeys); });
+function readKeys() { S.keys = { main: clean($('kMain').value), extra: $('kExtra').value, lsi: $('kLsi').value }; persist(); unlock(); renderTz(); }
+$('aiKeysBtn').onclick = function () {
+  var btn = this; busy(btn, true, 'Підбираю…');
+  var pre = S.sug ? Promise.resolve() : Promise.all(seeds().map(suggest)).then(function (r) { var all = [].concat.apply([], r); S.sug = { google: Array.from(new Set(all)).slice(0, 30), lsi: sourceLsi(), seeds: seeds() }; paintSug(); });
+  pre.then(function () {
+    var lang = (S.tz.lang || profile().lang || 'uk').indexOf('ru') === 0 ? 'російською' : 'українською';
+    return ai({
+      json: true, maxTokens: 2000,
+      system: 'Ти SEO-спеціаліст із семантики. Відповідай лише JSON.',
+      user: 'Підбери ключі ' + lang + ' для новинної статті на сайт-сателіт.\nТема: ' + (S.story.title || '') + '\nСуть: ' + (S.factSummary || '') + '\nКут подачі: ' + ((S.angles[S.angle] || {}).title || '') + '\nСутності: ' + (S.entities || []).join(', ') + '\nПідказки Google (реальні запити): ' + (S.sug ? S.sug.google.join('; ') : '') + '\nФрази з джерел: ' + (S.sug ? S.sug.lsi.join('; ') : '') +
+        '\nПоверни {"main":"основний ключ","extra":["3–5 додаткових"],"lsi":["8–10 LSI і тематичних сутностей"]}.\nПравила: основний і додаткові ключі — реальні пошукові формулювання, бажано з підказок Google; без вигаданих довгих фраз; LSI — терміни й сутності теми, не синоніми ключа.'
+    });
+  }).then(function (r) {
+    var d = r.data;
+    $('kMain').value = clean(d.main || $('kMain').value);
+    $('kExtra').value = (d.extra || []).map(clean).filter(Boolean).join('\n');
+    $('kLsi').value = (d.lsi || []).map(clean).filter(Boolean).join(', ');
+    readKeys();
+    setStatus('s3status', 'Ключі запропоновано (' + PROV_NAME[r.provider] + '). Відредагуйте, якщо треба.');
+  }).catch(function (e) { setStatus('s3status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
+};
+
+/* =====================================================================
+   4. ТЗ
+   ===================================================================== */
+var TZF = { tTheme1: 'theme1', tTheme2: 'theme2', tGoal: 'goal', tAud: 'aud', tTone: 'tone', tType: 'type', tTitle: 'title', tDesc: 'desc', tMode: 'mode', tVol: 'vol', tLang: 'lang', tAnchor: 'anchor', tAnchorUrl: 'anchorUrl', tStruct: 'struct', tNotes: 'notes' };
+function readTz() { Object.keys(TZF).forEach(function (id) { S.tz[TZF[id]] = id === 'tVol' ? +$(id).value || 2500 : $(id).value; }); }
+function writeTz() { Object.keys(TZF).forEach(function (id) { var v = S.tz[TZF[id]]; if (v != null && v !== '') $(id).value = v; }); }
+function applyProfileToTz(force) {
+  var p = profile();
+  var set = function (id, v) { if (force || !clean($(id).value)) $(id).value = v == null ? '' : v; };
+  set('tTone', p.tone); set('tAnchor', p.anchor); set('tAnchorUrl', p.anchorUrl); set('tNotes', p.notes);
+  if (force || !S.tz.vol) $('tVol').value = p.vol || 2500;
+  if (force || !S.tz.mode) $('tMode').value = p.mode || 'external';
+  if (force || !S.tz.lang) $('tLang').value = p.lang || 'uk';
+  readTz(); renderTz(); persist();
+}
+Object.keys(TZF).forEach(function (id) { $(id).addEventListener('input', function () { readTz(); renderTz(); persist(); unlock(); }); $(id).addEventListener('change', function () { readTz(); renderTz(); persist(); }); });
+
+function parseStruct(t) {
+  return lines(t).map(function (l) {
+    var m = l.match(/^(H[23])\s*[:.]\s*(.*)$/i);
+    var lvl = m ? m[1].toUpperCase() : 'H2', rest = m ? m[2] : l;
+    var parts = rest.split(/\s*\|\s*Що написати\s*:\s*/i);
+    return { lvl: lvl, h: clean(parts[0]), what: clean(parts[1] || '') };
+  }).filter(function (x) { return x.h; });
+}
+var RULES = {
+  external: [
+    'Частота використання основного ключового слова: ключова фраза повинна бути використана рівно один раз у тому вигляді, в якому вона представлена.',
+    'Додаткові ключові слова: дозволяється непряме входження.',
+    'Щільність ключових слів: не більше 1 разу на 1000 символів.',
+    '1–2 ключі повинні бути використані у підзаголовках H2 чи H3.',
+    'Заголовок (H1) містить основне ключове слово.',
+    'Вступ (1–2 абзаци): 2–3 речення, які пояснюють, про що текст і яку користь отримає читач.',
+    'Ключі вписуються максимально природно, без спотворення змісту. Якщо ключова фраза «незручна» для заголовка, краще використати її в тексті, а заголовок сформулювати читабельно.',
+    'H2-заголовки відображають основні розділи статті; бажано, щоб у кожному другому H2 був ключ, але природно.',
+    'H3-заголовки деталізують розділ; можна вписувати допоміжні ключові фрази або синоніми.',
+    'В кінці тексту: висновок або підсумок — коротке резюме + заклик до дії.'
+  ],
+  blog: [
+    'H1 повторює або варіює головний ключ.',
+    'H2: можна вставляти додаткові або комбіновані ключі; 1–2 H2 бажано у формі питання.',
+    'H3: LSI, синоніми, уточнені варіанти.',
+    'Перший абзац: обовʼязково основний ключ, коротка відповідь на запит (бажано у перших 100 символах).',
+    'Списки, таблиці, маркери — використовувати де можливо.',
+    'Внутрішня логіка: один підзапит = один блок тексту.',
+    'Основне ключове слово: у незмінному вигляді 4–6 разів (H1, перший абзац, серединні блоки, висновок).',
+    'Додаткові ключові слова: кожне 2–4 рази, можна змінювати відмінки й порядок слів, розподіляти рівномірно.',
+    'LSI: 10 різних термінів по 1–2 рази, вільно вплітати.',
+    'Не ставити два ключі підряд; ключі вставляти в логічні абзаци та списки, не в окремі речення.',
+    'У заголовках не використовувати анкорів і посилань.'
+  ]
+};
+var QUALITY = ['Заспамленість: 35–55%.', '«Вода»: 10–20%.', '«Нудота»: 1–3%.', 'Унікальність тексту: понад 90% (перевірка на text.ru).', 'Ймовірність AI: не більше 50% (перевірка на gptzero.me або scribbr.com/ai-detector).', 'Ключові слова використані природно та рівномірно розподілені по тексту.'];
+var LANG_NAME = { uk: 'українська', ru: 'російська', 'uk+ru': 'українська з перекладом на російську' };
+function tzText() {
+  var t = S.tz, p = profile(), k = S.keys;
+  var extra = lines(k.extra), lsi = String(k.lsi || '').split(',').map(clean).filter(Boolean);
+  var st = parseStruct(t.struct || '');
+  var used = usedSources();
+  var out = [];
+  out.push('# ТЗ для новинної статті' + (p.domain ? ' — ' + p.domain : ''), '', new Date().toLocaleDateString('uk-UA'), '');
+  out.push('## Загальна інформація', '');
+  out.push('**Проєкт (сайт-сателіт):** ' + (p.domain || p.name));
+  out.push('**Тема тексту (рекомендована):** ' + (t.theme1 || ''));
+  if (t.theme2) out.push('або', t.theme2);
+  out.push('**Мета тексту:** ' + (t.goal || ''));
+  out.push('**Тип контенту:** ' + (t.type || ''));
+  out.push('**Аудиторія:** ' + (t.aud || ''));
+  out.push('**Тональність і стиль:** ' + (t.tone || ''));
+  if (t.title) out.push('**Title:** ' + t.title + ' (' + t.title.length + ' симв.)');
+  if (t.desc) out.push('**Description:** ' + t.desc + ' (' + t.desc.length + ' симв.)');
+  out.push('', '## Основне ключове слово', '', k.main || '');
+  if (extra.length) out.push('', '## Ключові слова:', '', extra.map(function (x) { return '* ' + x; }).join('\n'));
+  if (lsi.length) out.push('', '## Тематичні сутності та LSI для повного розкриття теми:', '', lsi.join(', '));
+  out.push('', '## Вимоги до використання ключових слів і структури:', '', RULES[t.mode || 'external'].map(function (r) { return '* ' + r; }).join('\n'));
+  out.push('', '## Пропонована структура статті', '', '**Заголовок (H1)** — містить основне ключове слово.', '**Лід (1–2 абзаци)** — що сталося, де, коли, кого стосується і чому це важливо читачеві.');
+  st.forEach(function (x) { out.push((x.lvl === 'H3' ? '  * H3. ' : '- H2. ') + x.h + (x.what ? '\n' + (x.lvl === 'H3' ? '    ' : '  ') + '* Що написати: ' + x.what : '')); });
+  out.push('**Висновок** — коротке резюме + заклик до дії.');
+  out.push('', '## Новинні вимоги', '');
+  out.push('* Лід відповідає на питання: що сталося, де, коли, кого стосується.');
+  if (S.eventDate) out.push('* Дата події: ' + S.eventDate + '.');
+  var ang = S.angles[S.angle];
+  if (ang) out.push('* Кут подачі: ' + ang.title + ' — ' + ang.idea);
+  out.push('* Використовувати лише факти з фактшиту нижче. Цифри, дати, імена й цитати не змінювати і нових не додавати.');
+  out.push('* Згадати першоджерело (назву видання) і поставити на нього одне посилання.');
+  out.push('* Не копіювати формулювання джерел: переказати своїми словами, додати користь для читача.');
+  if (S.facts.length) out.push('', '### Фактшит', '', S.facts.map(function (f, i) { var s = used[f.src - 1]; return (i + 1) + '. ' + f.text + (s ? ' (джерело: ' + (s.source || s.host) + ')' : ''); }).join('\n'));
+  if (used.length) out.push('', '### Джерела', '', used.map(function (s, i) { return (i + 1) + '. ' + (s.source || s.host) + ' — ' + s.url; }).join('\n'));
+  out.push('', '## Вимоги до оформлення', '', QUALITY.map(function (q) { return '* ' + q; }).join('\n'));
+  out.push('', '## Додаткові вимоги', '');
+  out.push('**Мова написання:** ' + (LANG_NAME[t.lang] || 'українська'));
+  out.push('**Обсяг тексту:** ' + (t.vol || 2500) + ' символів без пробілів');
+  if (t.anchor && t.anchorUrl) out.push('', 'У тексті варто природно розмістити посилання з анкором на сторінку сайту клієнта:', '', '| Анкор | Сторінка |', '| :---- | :---- |', '| ' + t.anchor + ' | ' + t.anchorUrl + ' |');
+  if (t.notes) out.push('', '**Примітки:** ' + t.notes);
+  return out.join('\n');
+}
+function renderTz() {
+  $('tTitleN').textContent = ($('tTitle').value.length) + ' симв., норма до 60';
+  $('tDescN').textContent = ($('tDesc').value.length) + ' симв., норма 150–160';
+  $('tTitleN').style.color = $('tTitle').value.length > 60 ? 'var(--err)' : '';
+  var dl = $('tDesc').value.length; $('tDescN').style.color = dl && (dl < 120 || dl > 160) ? 'var(--warn)' : '';
+  if (S.story) $('tzPreview').textContent = tzText();
+}
+$('tzCopy').onclick = function () { readTz(); copy(tzText()); };
+$('tzDoc').onclick = function () {
+  readTz();
+  var html = '<html><head><meta charset="utf-8"><title>ТЗ</title><style>body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.5}h1{font-size:16pt}h2{font-size:13pt}h3{font-size:12pt}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body>' + mdToHtml(tzText()) + '</body></html>';
+  download('TZ-' + (clean(S.tz.theme1 || 'novyna').slice(0, 40).replace(/[^\p{L}\p{N}]+/gu, '-')) + '.doc', '﻿' + html, 'application/msword');
+};
+$('tzAiBtn').onclick = function () {
+  var btn = this; readTz();
+  if (!S.keys.main) { setStatus('s4status', 'Спершу вкажіть основний ключ на кроці 3.', true); location.hash = '#s3'; return; }
+  busy(btn, true, 'Складаю ТЗ…');
+  var lang = (S.tz.lang || 'uk').indexOf('ru') === 0 ? 'російською' : 'українською';
+  var ang = S.angles[S.angle] || DEFAULT_ANGLES[0];
+  ai({
+    json: true, maxTokens: 3000,
+    system: 'Ти SEO-спеціаліст, що пише ТЗ для копірайтера новин на сайти-сателіти. Відповідай лише JSON.',
+    user: 'Склади частини ТЗ ' + lang + ' мовою.\nПодія: ' + (S.factSummary || S.story.title) + '\nКут подачі: ' + ang.title + ' — ' + ang.idea + '\nОсновний ключ: ' + S.keys.main + '\nДодаткові: ' + lines(S.keys.extra).join(', ') + '\nLSI: ' + S.keys.lsi + '\nСайт-сателіт: ' + (profile().domain || profile().name) + '\nТональність: ' + (S.tz.tone || '') + '\nОбсяг: ' + (S.tz.vol || 2500) + ' символів без пробілів\nФакти:\n' + S.facts.map(function (f, i) { return (i + 1) + '. ' + f.text; }).join('\n') +
+      '\nПоверни {"theme1":"заголовок-тема з основним ключем","theme2":"альтернативна тема","goal":"мета тексту, 2–4 речення: що пояснити читачеві, які пункти розкрити","audience":"хто читач і що його турбує, 1–2 речення","title":"до 60 символів, основний ключ на початку","description":"150–160 символів із закликом до дії","structure":[{"lvl":"H2","h":"заголовок","what":"що написати, 1 речення"}]}\nПравила: 3–5 H2 під обсяг, 1–2 H2 у формі питання, ключ у кожному другому H2 природно; без вигаданих фактів; без кліше.'
+  }).then(function (r) {
+    var d = r.data;
+    if (d.theme1) $('tTheme1').value = clean(d.theme1);
+    if (d.theme2) $('tTheme2').value = clean(d.theme2);
+    if (d.goal) $('tGoal').value = clean(d.goal);
+    if (d.audience) $('tAud').value = clean(d.audience);
+    if (d.title) $('tTitle').value = clean(d.title);
+    if (d.description) $('tDesc').value = clean(d.description);
+    if (d.structure && d.structure.length) $('tStruct').value = d.structure.map(function (x) { return (String(x.lvl || 'H2').toUpperCase() === 'H3' ? 'H3: ' : 'H2: ') + clean(x.h) + (x.what ? ' | Що написати: ' + clean(x.what) : ''); }).join('\n');
+    readTz(); renderTz(); persist(); unlock();
+    setStatus('s4status', 'ТЗ заповнено (' + PROV_NAME[r.provider] + '). Перевірте й за потреби відредагуйте.');
+  }).catch(function (e) { setStatus('s4status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
+};
+
+/* =====================================================================
+   5. Генерація
+   ===================================================================== */
+var CLICHES = ['важливо зазначити', 'варто зазначити', 'варто відзначити', 'слід зазначити', 'у сучасному світі', 'в сучасному світі', 'не секрет', 'ключовий аспект', 'відіграє важливу роль', 'відіграє ключову роль', 'багатогранн', 'поринути', 'занурити', 'в епоху', 'у цій статті ми', 'давайте розберемося', 'підсумовуючи', 'на завершення', 'таким чином', 'неабияк', 'безсумнівно', 'стане в нагоді', 'справжній прорив', 'революційн', 'унікальну можливість',
+  'важно отметить', 'стоит отметить', 'в современном мире', 'не секрет', 'ключевой аспект', 'играет важную роль', 'играет ключевую роль', 'многогранн', 'погрузиться', 'в эпоху', 'в этой статье мы', 'давайте разберемся', 'подводя итог', 'таким образом', 'несомненно'];
+var VKEY = settings.provider;
+function curVer() { return (S.versions || {})[VKEY] || null; }
+function curText() { var v = curVer(); return v ? v.md : ''; }
+function showVersion(p) {
+  VKEY = p;
+  ['anthropic', 'openai'].forEach(function (x) { $('vt-' + x).setAttribute('aria-selected', x === p); var v = (S.versions || {})[x]; $('vtn-' + x).textContent = v ? '· ' + v.model : ''; });
+  var v = curVer();
+  $('artText').value = v ? v.md : '';
+  paintPreview(); runChecks(); unlock();
+}
+$('vt-anthropic').onclick = function () { showVersion('anthropic'); };
+$('vt-openai').onclick = function () { showVersion('openai'); };
+
+function splitMeta(raw) {
+  var t = String(raw || '').replace(/\r/g, '').replace(/^```(?:markdown|md)?\s*\n?/i, '').replace(/\n?```\s*$/, '');
+  var title = '', desc = '';
+  t = t.replace(/^\s*(?:\*\*)?TITLE(?:\*\*)?\s*:\s*(.+)$/im, function (_, x) { title = clean(x); return ''; });
+  t = t.replace(/^\s*(?:\*\*)?DESCRIPTION(?:\*\*)?\s*:\s*(.+)$/im, function (_, x) { desc = clean(x); return ''; });
+  t = t.replace(/^\s*-{3,}\s*$/m, '').trim();
+  return { title: title, desc: desc, body: t };
+}
+function genPrompt(lang) {
+  var L = lang === 'ru' ? 'російською' : 'українською';
+  return {
+    system: 'Ти досвідчений редактор новин і SEO-копірайтер. Пишеш ' + L + ' мовою живо, конкретно, короткими абзацами, як журналіст для людей. ' +
+      'Суворо дотримуєшся ТЗ. Використовуєш лише факти з фактшиту: не вигадуєш цифр, дат, імен, назв і цитат; якщо факту бракує — пишеш загальніше, але не вигадуєш. ' +
+      'Не копіюєш формулювання джерел. Не використовуєш штампи: ' + CLICHES.slice(0, 24).join(', ') + '.',
+    user: tzText() + '\n\n# ФОРМАТ ВІДПОВІДІ\nПерший рядок: TITLE: <title до 60 символів>\nДругий рядок: DESCRIPTION: <150–160 символів>\nПорожній рядок, далі стаття в Markdown: H1 через #, H2 через ##, H3 через ###, списки й таблиця, якщо доречно.\n' +
+      (S.tz.anchor && S.tz.anchorUrl ? 'Посилання на сайт клієнта рівно одне, у форматі [' + S.tz.anchor + '](' + S.tz.anchorUrl + '), не в першому абзаці й не в заголовку.\n' : '') +
+      'Одне посилання на першоджерело у форматі [назва видання](URL з розділу «Джерела»).\nОбсяг статті: ' + (S.tz.vol || 2500) + ' символів без пробілів (±10%).\nБез пояснень до або після статті.'
+  };
+}
+function generate(p, btn) {
+  readTz(); readKeys();
+  if (!S.keys.main) { setStatus('s5status', 'Вкажіть основний ключ на кроці 3.', true); return Promise.resolve(); }
+  if (!keys[p]) { setStatus('s5status', 'Немає ключа ' + (p === 'openai' ? 'OpenAI' : 'Anthropic') + '. Додайте його в «Налаштуваннях».', true); return Promise.resolve(); }
+  var lang = (S.tz.lang || 'uk').indexOf('ru') === 0 ? 'ru' : 'uk';
+  var pr = genPrompt(lang);
+  setStatus('s5status', 'Генерую текст: ' + PROV_NAME[p] + '… Це займає 20–60 секунд.');
+  return ai({ system: pr.system, user: pr.user, maxTokens: 8000 }, p).then(function (r) {
+    var m = splitMeta(r.text);
+    var md = (m.title ? 'TITLE: ' + m.title + '\nDESCRIPTION: ' + m.desc + '\n\n' : '') + m.body;
+    S.versions[p] = { md: md, model: r.model, ts: Date.now() };
+    persist(); showVersion(p);
+    setStatus('s5status', 'Готово: ' + PROV_NAME[p] + ', ' + r.model + '. Результат перевірки — на кроці 6.');
+  }).catch(function (e) { setStatus('s5status', PROV_NAME[p] + ': ' + e.message, true); });
+}
+$('genBtn').onclick = function () { var b = this; busy(b, true, 'Генерую…'); generate(settings.provider, b).then(function () { busy(b, false); }); };
+$('genBothBtn').onclick = function () {
+  var b = this;
+  var ps = ['anthropic', 'openai'].filter(function (p) { return keys[p]; });
+  if (ps.length < 2) { setStatus('s5status', 'Для порівняння додайте обидва ключі: OpenAI і Anthropic.', true); return; }
+  busy(b, true, 'Генерую обома…');
+  Promise.all(ps.map(function (p) { return generate(p); })).then(function () {
+    busy(b, false); showVersion(settings.provider);
+    setStatus('s5status', 'Готово обидві версії. Перемикайте вкладки Claude / GPT і порівнюйте перевірку.');
+  });
+};
+var edT = 0;
+$('artText').addEventListener('input', function () {
+  clearTimeout(edT);
+  edT = setTimeout(function () { if (!S.versions[VKEY]) S.versions[VKEY] = { md: '', model: 'вручну', ts: Date.now() }; S.versions[VKEY].md = $('artText').value; persist(); paintPreview(); runChecks(); unlock(); }, 300);
+});
+function paintPreview() {
+  var m = splitMeta(curText());
+  var url = (profile().domain ? profile().domain : 'site.com.ua') + ' › news';
+  $('serp').innerHTML = curText() ? '<div class="u">' + esc(url) + '</div><div class="t">' + esc(m.title || '(немає title)') + '</div><div class="d">' + esc(m.desc || '(немає description)') + '</div>' : '<span class="note">Тут буде вигляд сніпета в Google.</span>';
+  $('artPrev').innerHTML = m.body ? mdToHtml(m.body) : '<p class="note">Згенеруйте текст або вставте свій у поле ліворуч.</p>';
+}
+$('fixBtn').onclick = function () {
+  var b = this, v = curVer();
+  if (!v) return;
+  var issues = lastChecks.filter(function (c) { return c.st === 'err' || c.st === 'warn'; }).map(function (c) { return '- ' + c.t + ': ' + c.d; });
+  if (!issues.length) { toast('Перевірка не знайшла що виправляти'); return; }
+  busy(b, true, 'Виправляю…');
+  var pr = genPrompt((S.tz.lang || 'uk').indexOf('ru') === 0 ? 'ru' : 'uk');
+  ai({ system: pr.system, user: pr.user + '\n\n# ПОТОЧНИЙ ТЕКСТ\n' + v.md + '\n\n# ВИПРАВ ЛИШЕ ЦІ ПРОБЛЕМИ, решту залиш як є\n' + issues.join('\n') + '\nПоверни повний виправлений текст у тому ж форматі.', maxTokens: 8000 }, VKEY).then(function (r) {
+    var m = splitMeta(r.text);
+    S.versions[VKEY] = { md: (m.title ? 'TITLE: ' + m.title + '\nDESCRIPTION: ' + m.desc + '\n\n' : '') + m.body, model: r.model, ts: Date.now() };
+    persist(); showVersion(VKEY); setStatus('s5status', 'Виправлено. Перевірка оновилася.');
+  }).catch(function (e) { setStatus('s5status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(b, false); });
+};
+$('ruBtn').onclick = function () {
+  var b = this, v = curVer(); if (!v) return;
+  busy(b, true, 'Перекладаю…');
+  ai({ system: 'Ти професійний перекладач і SEO-редактор. Перекладаєш з української на російську природно, як носій, зберігаючи Markdown, структуру, посилання й факти.', user: 'Переклади статтю російською. Ключові фрази перекладай так, як їх реально шукають російською. Рядки TITLE: і DESCRIPTION: теж переклади (title до 60 символів, description 150–160).\n\n' + v.md, maxTokens: 8000 }).then(function (r) {
+    S.ru = r.text.trim(); persist(); paintRu(); setStatus('s5status', 'Російську версію готово.');
+  }).catch(function (e) { setStatus('s5status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(b, false); });
+};
+function paintRu() { var on = !!S.ru; $('ruTabs').classList.toggle('hidden', !on); $('ruText').classList.toggle('hidden', !on); $('ruText').value = S.ru || ''; }
+$('ruText').addEventListener('input', function () { S.ru = $('ruText').value; persist(); });
+
+/* =====================================================================
+   6. Перевірка
+   ===================================================================== */
+function countExact(text, phrase) {
+  if (!phrase) return 0;
+  var re = new RegExp('(^|[^\\p{L}\\p{N}])' + phrase.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + '(?=$|[^\\p{L}\\p{N}])', 'giu');
+  return (text.toLowerCase().match(re) || []).length;
+}
+function hasLoose(text, phrase) {
+  var ks = stems(phrase); if (!ks.length) return false;
+  var ts = {}; stems(text).forEach(function (s) { ts[s] = 1; });
+  return ks.every(function (s) { return ts[s]; });
+}
+function nums(text) {
+  return (String(text).replace(/(\d)[\s ](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map(function (n) { return n.replace(',', '.'); });
+}
+function shingles(text, n) { var w = words(text), out = new Set(); for (var i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(' ')); return out; }
+var lastChecks = [];
+function runChecks() {
+  var v = curVer(), box = $('checks');
+  if (!v || !v.md) { lastChecks = []; box.innerHTML = '<div class="empty" style="grid-column:1/-1">Згенеруйте текст на кроці 5.</div>'; $('ckSum').innerHTML = ''; return; }
+  var m = splitMeta(v.md), body = m.body, plain = stripMd(body), t = S.tz, k = S.keys;
+  var C = [], add = function (st, title, d) { C.push({ st: st, t: title, d: d }); };
+  var vol = noSpaces(plain), target = +t.vol || 2500, dev = Math.abs(vol - target) / target;
+  add(dev <= 0.1 ? 'ok' : dev <= 0.25 ? 'warn' : 'err', 'Обсяг', vol.toLocaleString('uk-UA') + ' символів без пробілів, ціль ' + target.toLocaleString('uk-UA') + ' (' + (vol >= target ? '+' : '−') + Math.round(dev * 100) + '%)');
+  var mainN = countExact(plain, k.main);
+  if (t.mode === 'blog') add(mainN >= 4 && mainN <= 6 ? 'ok' : mainN >= 2 ? 'warn' : 'err', 'Основний ключ у точному вигляді', '«' + k.main + '» — ' + mainN + ' раз(и), норма 4–6');
+  else add(mainN === 1 ? 'ok' : mainN === 2 ? 'warn' : 'err', 'Основний ключ у точному вигляді', '«' + k.main + '» — ' + mainN + ' раз(и), за ТЗ рівно 1');
+  var h1 = (body.match(/^#\s+(.+)$/m) || [])[1] || '';
+  add(h1 && (countExact(h1, k.main) || hasLoose(h1, k.main)) ? 'ok' : h1 ? 'warn' : 'err', 'Ключ в H1', h1 ? h1 : 'H1 не знайдено');
+  var heads = (body.match(/^#{2,3}\s+.+$/gm) || []).map(function (x) { return x.replace(/^#+\s+/, ''); });
+  var allKeys = [k.main].concat(lines(k.extra)).filter(Boolean);
+  var hk = heads.filter(function (h) { return allKeys.some(function (key) { return hasLoose(h, key); }); }).length;
+  add(heads.length < 2 ? 'warn' : hk >= 1 && hk <= Math.ceil(heads.length / 2) + 1 ? 'ok' : hk === 0 ? 'warn' : 'warn', 'Ключі в H2/H3', heads.length + ' підзаголовків, з ключами: ' + hk);
+  var occ = allKeys.reduce(function (s, key) { return s + countExact(plain, key); }, 0), per = occ / Math.max(1, vol / 1000);
+  if (t.mode !== 'blog') add(per <= 1.05 ? 'ok' : per <= 1.6 ? 'warn' : 'err', 'Щільність ключів', per.toFixed(2) + ' на 1000 символів, за ТЗ не більше 1');
+  var missExtra = lines(k.extra).filter(function (x) { return !hasLoose(plain, x); });
+  if (lines(k.extra).length) add(missExtra.length ? 'warn' : 'ok', 'Додаткові ключі', missExtra.length ? 'Немає навіть непрямо: ' + missExtra.join('; ') : 'Усі присутні');
+  var lsi = String(k.lsi || '').split(',').map(clean).filter(Boolean), lsiIn = lsi.filter(function (x) { return hasLoose(plain, x); });
+  if (lsi.length) add(lsiIn.length >= Math.ceil(lsi.length * 0.7) ? 'ok' : 'warn', 'LSI і сутності', lsiIn.length + ' з ' + lsi.length + (lsiIn.length < lsi.length ? '. Бракує: ' + lsi.filter(function (x) { return lsiIn.indexOf(x) === -1; }).slice(0, 6).join(', ') : ''));
+  // факти
+  var known = new Set(nums(usedSources().map(function (s) { return s.text; }).join('\n') + '\n' + S.facts.map(function (f) { return f.text; }).join('\n') + '\n' + tzText()));
+  var unknown = Array.from(new Set(nums(plain).filter(function (n) { return !known.has(n) && (parseFloat(n) >= 10 || n.indexOf('.') !== -1); })));
+  add(unknown.length ? (unknown.length > 2 ? 'err' : 'warn') : 'ok', 'Цифри проти фактшиту', unknown.length ? 'Немає в джерелах: ' + unknown.slice(0, 10).join(', ') + '. Перевірте, чи не вигадані.' : 'Усі числа є в джерелах');
+  // збіг з джерелами
+  var src = new Set(); usedSources().forEach(function (s) { shingles(s.text, 6).forEach(function (x) { src.add(x); }); });
+  var art = shingles(plain, 6), hit = 0; art.forEach(function (x) { if (src.has(x)) hit++; });
+  var ov = art.size ? Math.round(hit / art.size * 100) : 0;
+  add(ov < 8 ? 'ok' : ov < 15 ? 'warn' : 'err', 'Збіг з джерелами', ov + '% фраз із 6 слів збігаються з джерелами' + (ov >= 8 ? '. Перепишіть ці місця своїми словами.' : ''));
+  var low = plain.toLowerCase(), cl = CLICHES.filter(function (c) { return low.indexOf(c) !== -1; });
+  add(cl.length ? 'warn' : 'ok', 'ШІ-штампи', cl.length ? cl.join(', ') : 'не знайдено');
+  add(!m.title ? 'err' : m.title.length <= 60 ? 'ok' : 'warn', 'Title', m.title ? m.title.length + ' симв.' + (k.main && !hasLoose(m.title, k.main) ? ', без основного ключа' : '') : 'немає');
+  add(!m.desc ? 'err' : m.desc.length >= 120 && m.desc.length <= 160 ? 'ok' : 'warn', 'Description', m.desc ? m.desc.length + ' симв., норма 150–160' : 'немає');
+  if (t.anchor && t.anchorUrl) {
+    var links = (body.match(/\[([^\]]+)\]\(([^)]+)\)/g) || []).filter(function (x) { return x.indexOf(t.anchorUrl.replace(/\/$/, '')) !== -1; });
+    add(links.length === 1 ? 'ok' : links.length ? 'warn' : 'err', 'Посилання на клієнта', links.length ? links.length + ' шт.: ' + links[0] : 'немає посилання на ' + t.anchorUrl);
+  }
+  var srcHosts = usedSources().map(function (s) { return hostOf(s.url); });
+  var srcLink = (body.match(/\]\((https?:\/\/[^)]+)\)/g) || []).some(function (x) { return srcHosts.some(function (h) { return h && x.indexOf(h) !== -1; }); });
+  add(srcLink ? 'ok' : 'warn', 'Посилання на першоджерело', srcLink ? 'є' : 'немає посилання на жодне з джерел');
+  var paras = body.split(/\n\s*\n/).map(clean).filter(function (x) { return x && !/^#/.test(x); });
+  var lead = paras[0] || '';
+  var leadSent = (lead.match(/[.!?](\s|$)/g) || []).length;
+  add(leadSent && leadSent <= 3 ? 'ok' : 'warn', 'Лід', leadSent + ' речень у першому абзаці' + (t.mode === 'blog' && k.main && countExact(lead.slice(0, 120), k.main) === 0 ? ', ключа немає в перших 100 символах' : ''));
+  var w = words(plain), stopN = w.filter(function (x) { return STOPSET[x]; }).length;
+  var water = w.length ? Math.round(stopN / w.length * 100) : 0;
+  add(water <= 30 ? 'info' : 'warn', '«Вода» (оцінка)', water + '% службових слів. Остаточно перевірте на text.ru (норма 10–20%).');
+  var freq = {}; w.filter(function (x) { return !STOPSET[x] && x.length > 3; }).forEach(function (x) { var s = stem(x); freq[s] = (freq[s] || 0) + 1; });
+  var top = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; })[0];
+  var naus = top && w.length ? (freq[top] / w.length * 100) : 0;
+  add(naus <= 3 ? 'info' : 'warn', '«Нудота» (оцінка)', 'найчастіше слово «' + (top || '') + '…» — ' + naus.toFixed(1) + '% тексту, норма 1–3%');
+  lastChecks = C;
+  var n = { ok: 0, warn: 0, err: 0 }; C.forEach(function (c) { if (n[c.st] != null) n[c.st]++; });
+  var IC = { ok: '✓', warn: '!', err: '✕', info: 'i' };
+  $('ckSum').innerHTML = '<span class="big" style="color:' + (n.err ? 'var(--err)' : n.warn ? 'var(--warn)' : 'var(--ok)') + '">' + n.ok + '/' + (n.ok + n.warn + n.err) + '</span><span>перевірок пройдено</span><span class="badge ok">' + n.ok + ' OK</span><span class="badge warn">' + n.warn + ' увага</span><span class="badge err">' + n.err + ' помилок</span><span class="note">' + PROV_NAME[VKEY] + (v.model ? ' · ' + esc(v.model) : '') + '</span>';
+  box.innerHTML = C.map(function (c) { return '<div class="ck ' + c.st + '"><span class="ic" aria-hidden="true">' + IC[c.st] + '</span><div><b>' + esc(c.t) + '</b><p>' + esc(c.d) + '</p></div></div>'; }).join('');
+}
+
+/* ---------- експорт ---------- */
+function fileName(ext) { var m = splitMeta(curText()); var h1 = (m.body.match(/^#\s+(.+)$/m) || [])[1] || 'statya'; return h1.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) + '.' + ext; }
+function articleHtml() { return mdToHtml(splitMeta(curText()).body); }
+function jsonLd() {
+  var m = splitMeta(curText()), p = profile();
+  var h1 = (m.body.match(/^#\s+(.+)$/m) || [])[1] || m.title;
+  var d = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: clean(h1).slice(0, 110), description: m.desc, datePublished: new Date().toISOString(), dateModified: new Date().toISOString(), inLanguage: (S.tz.lang || 'uk').slice(0, 2), author: { '@type': 'Person', name: p.author || 'Редакція' } };
+  if (p.domain) d.publisher = { '@type': 'Organization', name: p.domain, url: 'https://' + p.domain.replace(/^https?:\/\//, '') };
+  var used = usedSources(); if (used.length) d.citation = used.map(function (s) { return s.url; });
+  return '<script type="application/ld+json">\n' + JSON.stringify(d, null, 2) + '\n</' + 'script>';
+}
+$('copyHtml').onclick = function () { if (curText()) copy(articleHtml()); };
+$('dlHtml').onclick = function () { if (!curText()) return; var m = splitMeta(curText()); download(fileName('html'), '<!doctype html>\n<html lang="' + (S.tz.lang || 'uk').slice(0, 2) + '"><head><meta charset="utf-8"><title>' + esc(m.title) + '</title><meta name="description" content="' + esc(m.desc) + '">\n' + jsonLd() + '\n</head><body>\n' + articleHtml() + '\n</body></html>\n', 'text/html;charset=utf-8'); };
+$('dlMd').onclick = function () { if (curText()) download(fileName('md'), curText() + (S.ru ? '\n\n---\n\n' + S.ru : ''), 'text/markdown;charset=utf-8'); };
+$('copyLd').onclick = function () { if (curText()) copy(jsonLd()); };
+
+/* ---------- історія ---------- */
+function paintHist() {
+  var h = load('np_hist', []);
+  $('history').innerHTML = h.length ? h.map(function (x, i) { return '<div class="src" style="grid-template-columns:minmax(0,1fr) auto"><div><b>' + esc(x.title) + '</b><div class="u">' + esc(x.profile || '') + ' · ' + esc(x.provider) + ' · ' + new Date(x.ts).toLocaleString('uk-UA', { dateStyle: 'short', timeStyle: 'short' }) + '</div></div><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-hopen="' + i + '">Відкрити</button><button type="button" class="icon" data-hdel="' + i + '" aria-label="Видалити">✕</button></div></div>'; }).join('') : '<div class="empty">Тут зʼявляться збережені статті.</div>';
+}
+$('saveHist').onclick = function () {
+  if (!curText()) return;
+  var m = splitMeta(curText()), h = load('np_hist', []);
+  h.unshift({ title: ((m.body.match(/^#\s+(.+)$/m) || [])[1] || m.title || 'Без назви'), md: curText(), ru: S.ru || '', provider: PROV_NAME[VKEY], profile: profile().domain || profile().name, ts: Date.now() });
+  save('np_hist', h.slice(0, 30)); paintHist(); toast('Збережено в історію');
+};
+$('history').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var h = load('np_hist', []);
+  if (b.hasAttribute('data-hdel')) { h.splice(+b.getAttribute('data-hdel'), 1); save('np_hist', h); paintHist(); return; }
+  var x = h[+b.getAttribute('data-hopen')]; if (!x) return;
+  if (!S.story) S.story = { title: x.title, outlets: [], newest: x.ts };
+  S.versions[VKEY] = { md: x.md, model: 'з історії', ts: x.ts }; S.ru = x.ru || '';
+  persist(); paintRu(); showVersion(VKEY); location.hash = '#s5';
+};
+
+/* =====================================================================
+   Старт
+   ===================================================================== */
+function paintAll() {
+  paintSources(); paintFacts(); paintSug();
+  $('kMain').value = S.keys.main || ''; $('kExtra').value = S.keys.extra || ''; $('kLsi').value = S.keys.lsi || '';
+  writeTz(); if (S.story && !S.tz.tone) applyProfileToTz(false); renderTz();
+  paintRu(); showVersion(VKEY); unlock();
+}
+paintProvider(); paintProfiles(); paintCats();
+$('hoursSel').value = S.hours || 72; $('langSel').value = S.lang || 'uk'; $('customQ').value = S.customQ || '';
+if (!S.tz.mode) applyProfileToTz(false);
+paintStories(); paintAll(); paintHist();
+window.NewsPane = { S: function () { return S; }, cluster: cluster, scoreStories: scoreStories, parseFeed: parseFeed, extractArticle: extractArticle, tzText: tzText, runChecks: runChecks, mdToHtml: mdToHtml, splitMeta: splitMeta };
+})();
+
+</script>
+</body>
+</html>
