@@ -231,6 +231,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
     <!-- 2. ДЖЕРЕЛА Й ФАКТИ -->
     <section class="card locked" id="s2" aria-labelledby="h2t">
       <header><div><h2 id="h2t"><span class="n">2</span>Джерела й факти</h2><p class="sub" id="storyTitle">Оберіть тему на кроці 1.</p></div></header>
+      <div class="status" id="s2status" role="status" aria-live="polite" style="margin:-6px 0 12px"></div>
       <p class="lockmsg">Спершу оберіть тему.</p>
       <div class="list" id="sources"></div>
       <div class="row" style="margin-top:10px">
@@ -238,7 +239,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
         <button type="button" class="btn ghost sm" id="addSrcBtn">Додати</button>
         <button type="button" class="btn ghost sm" id="moreSrcBtn">Знайти ще джерела</button>
       </div>
-      <div class="status" id="s2status" role="status" aria-live="polite" style="margin-top:8px"></div>
       <div class="row" style="margin-top:14px;justify-content:space-between">
         <h3 style="margin:0">Фактшит</h3>
         <div class="row"><button type="button" class="btn" id="factsBtn">Зібрати факти</button></div>
@@ -254,13 +254,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
     <section class="card locked" id="s3" aria-labelledby="h3t">
       <header><div><h2 id="h3t"><span class="n">3</span>Ключі та LSI</h2><p class="sub">Свої ключі або підказки: Google Autocomplete, фрази з джерел і пропозиція ШІ.</p></div>
         <div class="row"><button type="button" class="btn ghost" id="suggestBtn">Підказки Google</button><button type="button" class="btn" id="aiKeysBtn">Запропонувати ШІ</button></div></header>
+      <div class="status" id="s3status" role="status" aria-live="polite" style="margin:-6px 0 12px"></div>
       <p class="lockmsg">Спершу оберіть тему.</p>
       <div class="grid3">
         <label class="f">Основний ключ<input type="text" id="kMain" placeholder="наприклад: безвіз до Канади"></label>
         <label class="f">Додаткові ключі <small>Кожен з нового рядка</small><textarea id="kExtra" rows="4"></textarea></label>
         <label class="f">LSI і сутності <small>Через кому</small><textarea id="kLsi" rows="4"></textarea></label>
       </div>
-      <div class="status" id="s3status" role="status" aria-live="polite" style="margin-top:10px"></div>
       <div id="sugBox" style="margin-top:6px"></div>
     </section>
 
@@ -268,6 +268,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
     <section class="card locked" id="s4" aria-labelledby="h4t">
       <header><div><h2 id="h4t"><span class="n">4</span>Технічне завдання</h2><p class="sub">Формат ваших ТЗ: шапка, ключі, правила, структура з «Що написати», вимоги до якості.</p></div>
         <div class="row"><button type="button" class="btn" id="tzAiBtn">Заповнити ШІ</button><button type="button" class="btn ghost" id="tzCopy">Копіювати ТЗ</button><button type="button" class="btn ghost" id="tzDoc">Завантажити .doc</button></div></header>
+      <div class="status" id="s4status" role="status" aria-live="polite" style="margin:-6px 0 12px"></div>
       <p class="lockmsg">Спершу оберіть тему.</p>
       <div class="grid2">
         <label class="f">Тема (варіант 1)<input type="text" id="tTheme1"></label>
@@ -288,7 +289,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
       </div>
       <label class="f" style="margin-top:14px">Структура <small>Рядок на заголовок: «H2: заголовок | Що написати: …». H3 — з відступом «H3:»</small><textarea id="tStruct" rows="8" style="font-family:var(--mono);font-size:13px"></textarea></label>
       <label class="f" style="margin-top:14px">Примітки <small>Заборонені слова, що не згадувати, особливості сайту</small><textarea id="tNotes" rows="3"></textarea></label>
-      <div class="status" id="s4status" role="status" aria-live="polite" style="margin-top:10px"></div>
       <details style="margin-top:10px"><summary class="note" style="cursor:pointer;font-weight:600">Переглянути готове ТЗ</summary><pre class="pre" id="tzPreview" style="margin-top:10px"></pre></details>
     </section>
 
@@ -296,12 +296,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
     <section class="card locked" id="s5" aria-labelledby="h5t">
       <header><div><h2 id="h5t"><span class="n">5</span>Текст</h2><p class="sub">Генерація за ТЗ і фактшитом. Перемикач моделі — у шапці. Можна згенерувати обома й порівняти.</p></div>
         <div class="row"><button type="button" class="btn" id="genBtn">Згенерувати</button><button type="button" class="btn ghost" id="genBothBtn">Обома моделями</button></div></header>
+      <div class="status" id="s5status" role="status" aria-live="polite" style="margin:-6px 0 12px"></div>
       <p class="lockmsg">Спершу заповніть ТЗ.</p>
       <div class="vtabs" role="tablist" aria-label="Версії тексту">
         <button type="button" role="tab" id="vt-anthropic" aria-selected="true">Claude <span class="note" id="vtn-anthropic"></span></button>
         <button type="button" role="tab" id="vt-openai" aria-selected="false">GPT <span class="note" id="vtn-openai"></span></button>
       </div>
-      <div class="status" id="s5status" role="status" aria-live="polite" style="margin-bottom:8px"></div>
       <div class="metaprev" id="serp" aria-label="Як виглядатиме в Google"></div>
       <div class="editor">
         <label class="f">Markdown <small>Можна редагувати вручну, перевірка оновиться сама</small><textarea id="artText" spellcheck="true"></textarea></label>
@@ -344,7 +344,7 @@ function lines(s) { return String(s || '').split(/\r?\n/).map(clean).filter(Bool
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
 function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.add('hidden'); }, 3200); }
-function setStatus(id, text, err) { var el = $(id); el.textContent = text || ''; el.classList.toggle('err', !!err); }
+function setStatus(id, text, err) { var el = $(id); el.textContent = text || ''; el.classList.toggle('err', !!err); if (err && text) toast(text); }
 function busy(btn, on, label) {
   if (!btn) return;
   if (on) { btn._html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="sp" aria-hidden="true"></span>' + esc(label || 'Працюю…'); }
@@ -507,6 +507,13 @@ function ensureModel(p) {
 }
 
 /* Один виклик моделі. json=true — повертає обʼєкт. */
+function needKey(p, statusId) {
+  p = p || settings.provider;
+  if (keys[p]) return false;
+  setStatus(statusId, 'Щоб працював ШІ, додайте ключ ' + (p === 'openai' ? 'OpenAI' : 'Anthropic') + ' у «Налаштуваннях» (відкрито праворуч).', true);
+  openSettings();
+  return true;
+}
 function ai(opts, prov) {
   var p = prov || settings.provider;
   if (!keys[p]) return Promise.reject(new Error('Додайте ключ ' + (p === 'openai' ? 'OpenAI' : 'Anthropic') + ' у «Налаштуваннях».'));
@@ -605,6 +612,7 @@ $('profileSel').onchange = function () {
 var S = load('np_state', null) || {};
 function freshState() { return { cats: [profile().cats ? profile().cats[0] : 'tech'], hours: 72, lang: 'uk', customQ: '', stories: [], story: null, sources: [], facts: [], angles: [], angle: 0, keys: { main: '', extra: '', lsi: '' }, sug: null, tz: {}, versions: {}, ru: '', step: 1 }; }
 if (!S.cats) S = freshState();
+if (S.tz && /сателіт/i.test(S.tz.type || '')) S.tz.type = 'новинна стаття з посиланням на сайт клієнта';
 var saveT = 0;
 function persist() { clearTimeout(saveT); saveT = setTimeout(function () { var c = Object.assign({}, S); c.sources = (S.sources || []).map(function (s) { return Object.assign({}, s, { text: (s.text || '').slice(0, 12000) }); }); save('np_state', c); }, 400); }
 
@@ -896,6 +904,7 @@ function heuristicFacts() {
 }
 $('factsBtn').onclick = function () {
   var btn = this;
+  setStatus('s2status', '');
   if (!usedSources().length) { setStatus('s2status', 'Немає жодного джерела з текстом.', true); return; }
   var p = settings.provider;
   if (!keys[p]) {
@@ -999,10 +1008,9 @@ $('sugBox').onclick = function (e) {
 };
 ['kMain', 'kExtra', 'kLsi'].forEach(function (id) { $(id).addEventListener('input', readKeys); });
 function readKeys() { S.keys = { main: clean($('kMain').value), extra: $('kExtra').value, lsi: $('kLsi').value }; persist(); unlock(); renderTz(); }
-$('aiKeysBtn').onclick = function () {
-  var btn = this; busy(btn, true, 'Підбираю…');
+function suggestKeysAI() {
   var pre = S.sug ? Promise.resolve() : Promise.all(seeds().map(suggest)).then(function (r) { var all = [].concat.apply([], r); S.sug = { google: Array.from(new Set(all)).slice(0, 30), lsi: sourceLsi(), seeds: seeds() }; paintSug(); });
-  pre.then(function () {
+  return pre.then(function () {
     var lang = (S.tz.lang || profile().lang || 'uk').indexOf('ru') === 0 ? 'російською' : 'українською';
     return ai({
       json: true, maxTokens: 2000,
@@ -1017,7 +1025,14 @@ $('aiKeysBtn').onclick = function () {
     $('kLsi').value = (d.lsi || []).map(clean).filter(Boolean).join(', ');
     readKeys();
     setStatus('s3status', 'Ключі запропоновано (' + PROV_NAME[r.provider] + '). Відредагуйте, якщо треба.');
-  }).catch(function (e) { setStatus('s3status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
+    return r;
+  });
+}
+$('aiKeysBtn').onclick = function () {
+  var btn = this;
+  if (needKey(null, 's3status')) return;
+  busy(btn, true, 'Підбираю…');
+  suggestKeysAI().catch(function (e) { setStatus('s3status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
 };
 
 /* =====================================================================
@@ -1131,11 +1146,17 @@ $('tzDoc').onclick = function () {
 };
 $('tzAiBtn').onclick = function () {
   var btn = this; readTz();
-  if (!S.keys.main) { setStatus('s4status', 'Спершу вкажіть основний ключ на кроці 3.', true); location.hash = '#s3'; return; }
+  if (needKey(null, 's4status')) return;
   busy(btn, true, 'Складаю ТЗ…');
+  var pre = S.keys.main ? Promise.resolve() : (setStatus('s4status', 'Основного ключа ще немає, спершу підбираю ключі…'), suggestKeysAI());
+  pre.then(function () { return fillTzAI(); }).then(function (r) {
+    setStatus('s4status', 'ТЗ заповнено (' + PROV_NAME[r.provider] + '). Перевірте й за потреби відредагуйте.');
+  }).catch(function (e) { setStatus('s4status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
+};
+function fillTzAI() {
   var lang = (S.tz.lang || 'uk').indexOf('ru') === 0 ? 'російською' : 'українською';
   var ang = S.angles[S.angle] || DEFAULT_ANGLES[0];
-  ai({
+  return ai({
     json: true, maxTokens: 3000,
     system: 'Ти SEO-спеціаліст, що пише ТЗ для копірайтера новинних статей. Відповідай лише JSON.',
     user: 'Склади частини ТЗ ' + lang + ' мовою.\nПодія: ' + (S.factSummary || S.story.title) + '\nКут подачі: ' + ang.title + ' — ' + ang.idea + '\nОсновний ключ: ' + S.keys.main + '\nДодаткові: ' + lines(S.keys.extra).join(', ') + '\nLSI: ' + S.keys.lsi + '\nСайт: ' + (profile().domain || profile().name) + '\nТональність: ' + (S.tz.tone || '') + '\nОбсяг: ' + (S.tz.vol || 2500) + ' символів без пробілів\nФакти:\n' + S.facts.map(function (f, i) { return (i + 1) + '. ' + f.text; }).join('\n') +
@@ -1150,9 +1171,9 @@ $('tzAiBtn').onclick = function () {
     if (d.description) $('tDesc').value = clean(d.description);
     if (d.structure && d.structure.length) $('tStruct').value = d.structure.map(function (x) { return (String(x.lvl || 'H2').toUpperCase() === 'H3' ? 'H3: ' : 'H2: ') + clean(x.h) + (x.what ? ' | Що написати: ' + clean(x.what) : ''); }).join('\n');
     readTz(); renderTz(); persist(); unlock();
-    setStatus('s4status', 'ТЗ заповнено (' + PROV_NAME[r.provider] + '). Перевірте й за потреби відредагуйте.');
-  }).catch(function (e) { setStatus('s4status', 'Не вдалося: ' + e.message, true); }).then(function () { busy(btn, false); });
-};
+    return r;
+  });
+}
 
 /* =====================================================================
    5. Генерація
@@ -1206,7 +1227,7 @@ function generate(p, btn) {
     setStatus('s5status', 'Готово: ' + PROV_NAME[p] + ', ' + r.model + '. Результат перевірки — на кроці 6.');
   }).catch(function (e) { setStatus('s5status', PROV_NAME[p] + ': ' + e.message, true); });
 }
-$('genBtn').onclick = function () { var b = this; busy(b, true, 'Генерую…'); generate(settings.provider, b).then(function () { busy(b, false); }); };
+$('genBtn').onclick = function () { var b = this; if (needKey(null, 's5status')) return; busy(b, true, 'Генерую…'); generate(settings.provider, b).then(function () { busy(b, false); }); };
 $('genBothBtn').onclick = function () {
   var b = this;
   var ps = ['anthropic', 'openai'].filter(function (p) { return keys[p]; });
@@ -1231,6 +1252,7 @@ function paintPreview() {
 $('fixBtn').onclick = function () {
   var b = this, v = curVer();
   if (!v) return;
+  if (needKey(VKEY, 's5status')) return;
   var issues = lastChecks.filter(function (c) { return c.st === 'err' || c.st === 'warn'; }).map(function (c) { return '- ' + c.t + ': ' + c.d; });
   if (!issues.length) { toast('Перевірка не знайшла що виправляти'); return; }
   busy(b, true, 'Виправляю…');
@@ -1243,6 +1265,7 @@ $('fixBtn').onclick = function () {
 };
 $('ruBtn').onclick = function () {
   var b = this, v = curVer(); if (!v) return;
+  if (needKey(null, 's5status')) return;
   busy(b, true, 'Перекладаю…');
   ai({ system: 'Ти професійний перекладач і SEO-редактор. Перекладаєш з української на російську природно, як носій, зберігаючи Markdown, структуру, посилання й факти.', user: 'Переклади статтю російською. Ключові фрази перекладай так, як їх реально шукають російською. Рядки TITLE: і DESCRIPTION: теж переклади (title до 60 символів, description 150–160).\n\n' + v.md, maxTokens: 8000 }).then(function (r) {
     S.ru = r.text.trim(); persist(); paintRu(); setStatus('s5status', 'Російську версію готово.');
